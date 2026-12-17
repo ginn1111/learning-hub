@@ -26,6 +26,5 @@ func main() {
 }
 
 func (lab) GetJob(ctx context.Context, req *pb.GetJobRequest) (*pb.Job, error) {
-	// TODO: use the ID from the request.
-	return &pb.Job{Id: "starter"}, nil
+	return &pb.Job{Id: req.Id}, nil
 }
