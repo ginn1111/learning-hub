@@ -1,0 +1,17 @@
+syntax = "proto3";
+package media.v1;
+option go_package = "example.com/grpc-labs/gen/media/v1;mediav1";
+
+service MediaLab {
+  rpc GetJob(GetJobRequest) returns (Job);
+  rpc WatchJob(WatchJobRequest) returns (stream Progress);
+  rpc Upload(stream Chunk) returns (UploadSummary);
+  rpc Chat(stream ChatMessage) returns (stream ChatMessage);
+}
+message GetJobRequest { string id = 1; uint32 delay_ms = 2; }
+message Job { string id = 1; }
+message WatchJobRequest { string id = 1; uint32 interval_ms = 2; }
+message Progress { uint32 percent = 1; }
+message Chunk { bytes data = 1; }
+message UploadSummary { uint64 total_bytes = 1; uint32 chunks = 2; }
+message ChatMessage { string text = 1; }

@@ -1,0 +1,5 @@
+.tools/
+.venv/
+gen/
+generated/
+__pycache__/
