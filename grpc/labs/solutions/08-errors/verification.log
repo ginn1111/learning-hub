@@ -1,0 +1,20 @@
+# solution (exit 0)
+PASS success expected 'clip' got 'clip'
+PASS missing job expected ('NOT_FOUND', []) got ('NOT_FOUND', [])
+PASS field violation expected ('INVALID_ARGUMENT', [('id', 'required')]) got ('INVALID_ARGUMENT', [('id', 'required')])
+PASS typed error on wire expected ('INVALID_ARGUMENT', [('id', 'required')]) got ('INVALID_ARGUMENT', [('id', 'required')])
+PASS Lab 08: 0 failing checks
+
+# starter (exit 1)
+PASS success expected 'clip' got 'clip'
+FAIL missing job expected ('NOT_FOUND', []) got ('UNKNOWN', [])
+FAIL field violation expected ('INVALID_ARGUMENT', [('id', 'required')]) got ''
+FAIL typed error on wire expected ('INVALID_ARGUMENT', [('id', 'required')]) got None
+FAIL Lab 08: 3 failing checks
+
+# mistake: map missing jobs to invalid input (exit 1)
+PASS success expected 'clip' got 'clip'
+FAIL missing job expected ('NOT_FOUND', []) got ('INVALID_ARGUMENT', [])
+PASS field violation expected ('INVALID_ARGUMENT', [('id', 'required')]) got ('INVALID_ARGUMENT', [('id', 'required')])
+PASS typed error on wire expected ('INVALID_ARGUMENT', [('id', 'required')]) got ('INVALID_ARGUMENT', [('id', 'required')])
+FAIL Lab 08: 1 failing checks

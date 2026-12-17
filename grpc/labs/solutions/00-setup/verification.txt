@@ -53,3 +53,23 @@ PASS unary job ID: expected 'preview'; got 'preview'
 PASS Lab 01: 0 failing checks
 PASS Lab 00
 exit 0
+
+## Operations extension · fresh make setup
+$ cd labs/00-setup && python3 check.py
+PASS go version => go version go1.24.5 linux/amd64
+PASS make --version => GNU Make 4.4.1
+PASS .venv/bin/python -V => Python 3.12.16
+PASS .venv/bin/python -c from importlib.metadata import version; print(version('grpcio')) => 1.76.0
+PASS .venv/bin/python -c from importlib.metadata import version; print(version('grpcio-tools')) => 1.76.0
+PASS .venv/bin/python -c from importlib.metadata import version; print(version('protobuf')) => 6.33.5
+PASS .venv/bin/python -c from importlib.metadata import version; print(version('grpcio-status')) => 1.76.0
+PASS .venv/bin/python -c from importlib.metadata import version; print(version('googleapis-common-protos')) => 1.72.0
+PASS .tools/bin/protoc-gen-go --version => protoc-gen-go v1.36.6
+PASS .tools/bin/protoc-gen-go-grpc --version => protoc-gen-go-grpc 1.5.1
+PASS go list -m google.golang.org/grpc => google.golang.org/grpc v1.71.0
+PASS go list -m google.golang.org/protobuf => google.golang.org/protobuf v1.36.6
+Smoke test using the reference server and client
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS Lab 01: 0 failing checks
+PASS Lab 00

@@ -1,0 +1,20 @@
+# solution (exit 0)
+PASS round trip expected ('clip', 'trace-a') got ('clip', 'trace-a')
+PASS round trip expected ('clip', 'trace-b') got ('clip', 'trace-b')
+PASS round trip expected ('clip', None) got ('clip', None)
+PASS first value only expected ['first'] got ['first']
+PASS Lab 06: 0 failing checks
+
+# starter (exit 1)
+FAIL round trip expected ('clip', 'trace-a') got ('clip', None)
+FAIL round trip expected ('clip', 'trace-b') got ('clip', None)
+PASS round trip expected ('clip', None) got ('clip', None)
+FAIL first value only expected ['first'] got []
+FAIL Lab 06: 3 failing checks
+
+# mistake: use the last request ID (exit 1)
+PASS round trip expected ('clip', 'trace-a') got ('clip', 'trace-a')
+PASS round trip expected ('clip', 'trace-b') got ('clip', 'trace-b')
+PASS round trip expected ('clip', None) got ('clip', None)
+FAIL first value only expected ['first'] got ['second']
+FAIL Lab 06: 1 failing checks

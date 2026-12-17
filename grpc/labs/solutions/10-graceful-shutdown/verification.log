@@ -1,0 +1,47 @@
+# solution (exit 0)
+PASS in flight expected 'ACTIVE short' got 'ACTIVE short'
+PASS SIGTERM expected 'DRAINING' got 'DRAINING'
+PASS listener closed during drain expected True got True
+PASS active job finished expected 'short' got 'short'
+PASS completed normally expected 'DRAINED' got 'DRAINED'
+PASS clean process exit expected 0 got 0
+PASS in flight expected 'ACTIVE stuck' got 'ACTIVE stuck'
+PASS SIGTERM expected 'DRAINING' got 'DRAINING'
+PASS listener closed during drain expected True got True
+PASS clean process exit expected 0 got 0
+PASS forced after budget expected 'FORCED' got 'FORCED'
+PASS stuck call interrupted expected 'UNAVAILABLE' got 'UNAVAILABLE'
+PASS bounded drain (1.5s plus tolerance) expected True got True
+PASS Lab 10: 0 failing checks
+
+# starter (exit 1)
+PASS in flight expected 'ACTIVE short' got 'ACTIVE short'
+PASS SIGTERM expected 'DRAINING' got 'DRAINING'
+PASS listener closed during drain expected True got True
+FAIL active job finished expected 'short' got 'UNAVAILABLE'
+PASS completed normally expected 'DRAINED' got 'DRAINED'
+PASS clean process exit expected 0 got 0
+PASS in flight expected 'ACTIVE stuck' got 'ACTIVE stuck'
+PASS SIGTERM expected 'DRAINING' got 'DRAINING'
+PASS listener closed during drain expected True got True
+PASS clean process exit expected 0 got 0
+FAIL forced after budget expected 'FORCED' got None
+PASS stuck call interrupted expected 'UNAVAILABLE' got 'UNAVAILABLE'
+FAIL bounded drain (1.5s plus tolerance) expected True got False
+FAIL Lab 10: 3 failing checks
+
+# mistake: wait past the shutdown budget (exit 1)
+PASS in flight expected 'ACTIVE short' got 'ACTIVE short'
+PASS SIGTERM expected 'DRAINING' got 'DRAINING'
+PASS listener closed during drain expected True got True
+PASS active job finished expected 'short' got 'short'
+PASS completed normally expected 'DRAINED' got 'DRAINED'
+PASS clean process exit expected 0 got 0
+PASS in flight expected 'ACTIVE stuck' got 'ACTIVE stuck'
+PASS SIGTERM expected 'DRAINING' got 'DRAINING'
+PASS listener closed during drain expected True got True
+FAIL clean process exit expected 0 got 'process still running'
+FAIL forced after budget expected 'FORCED' got None
+FAIL stuck call interrupted expected 'UNAVAILABLE' got 'FutureTimeoutError '
+FAIL bounded drain (1.5s plus tolerance) expected True got False
+FAIL Lab 10: 4 failing checks

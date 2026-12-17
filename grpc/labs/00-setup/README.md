@@ -1,6 +1,6 @@
 # 00 · Run a real RPC locally
 
-00 verifies the tools and loopback connection. 01 round-trips a job ID. 02 streams progress. 03 counts incoming bytes. 04 echoes messages while the client is sending. 05 stops work when a call ends.
+00 verifies the tools and loopback connection. 01 round-trips a job ID. 02 streams progress. 03 counts incoming bytes. 04 echoes messages while the client is sending. 05 stops work when a call ends. 06 traces request IDs. 07 gates calls with an interceptor. 08 decodes field errors. 09 verifies TLS and mTLS. 10 drains a server on SIGTERM.
 
 | Tool | Tested version | Purpose |
 |---|---|---|
@@ -8,6 +8,7 @@
 | Python with venv | 3.12.16 and 3.12.3 tested (3.10–3.14 accepted) | Run client and checks |
 | GNU Make | 4.4.1 and 4.3 tested | Automate setup |
 | grpcio and grpcio-tools | 1.76.0 each | Client runtime and bundled compiler |
+| grpcio-status and googleapis-common-protos | 1.76.0 and 1.72.0 tested | Decode structured status details in Lab 08 |
 | protobuf | 6.33.5 | Python messages |
 | protoc-gen-go and protoc-gen-go-grpc | 1.36.6 and 1.5.1 | Generate Go messages and service interfaces |
 | grpc-go and Go protobuf | 1.71.0 and 1.36.6 | Serve calls and encode messages |

@@ -1,0 +1,26 @@
+# solution (exit 0)
+PASS TLS server identity expected 'clip' got 'clip'
+PASS untrusted server expected 'UNAVAILABLE' got 'UNAVAILABLE'
+PASS mutual TLS expected 'clip' got 'clip'
+PASS missing certificate expected 'UNAVAILABLE' got 'UNAVAILABLE'
+PASS foreign certificate expected 'UNAVAILABLE' got 'UNAVAILABLE'
+PASS trusted client after rejections expected 'clip' got 'clip'
+PASS Lab 09: 0 failing checks
+
+# starter (exit 1)
+PASS TLS server identity expected 'clip' got 'clip'
+PASS untrusted server expected 'UNAVAILABLE' got 'UNAVAILABLE'
+PASS mutual TLS expected 'clip' got 'clip'
+FAIL missing certificate expected 'UNAVAILABLE' got 'clip'
+FAIL foreign certificate expected 'UNAVAILABLE' got 'clip'
+PASS trusted client after rejections expected 'clip' got 'clip'
+FAIL Lab 09: 2 failing checks
+
+# mistake: require a certificate without verifying the issuer (exit 1)
+PASS TLS server identity expected 'clip' got 'clip'
+PASS untrusted server expected 'UNAVAILABLE' got 'UNAVAILABLE'
+PASS mutual TLS expected 'clip' got 'clip'
+PASS missing certificate expected 'UNAVAILABLE' got 'UNAVAILABLE'
+FAIL foreign certificate expected 'UNAVAILABLE' got 'clip'
+PASS trusted client after rejections expected 'clip' got 'clip'
+FAIL Lab 09: 1 failing checks

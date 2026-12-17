@@ -10,4 +10,10 @@ Method: WebSearch and WebFetch (the gemini-notebookcli executable was not instal
 - [gRPC Deadlines](https://grpc.io/docs/guides/deadlines/), Deadlines on the Client and Server. Used for Python call budgets and stopping Go work.
 - [gRPC Cancellation](https://grpc.io/docs/guides/cancellation/), Overview. Used for explicit client cancellation and cooperative Go cleanup.
 
+- **H** [Metadata](https://grpc.io/docs/guides/metadata/) — carry a request id across a unary call.
+- **I** [Interceptors](https://grpc.io/docs/guides/interceptors/) — reject invalid metadata before dispatch.
+- **J** [Error handling](https://grpc.io/docs/guides/error/) — read field violations in python from a go status.
+- **K** [Authentication](https://grpc.io/docs/guides/auth/) — verify server identity and enforce trusted client certificates.
+- **L** [Graceful shutdown](https://grpc.io/docs/guides/server-graceful-stop/) — drain active work after sigterm within a fixed budget.
+
 _Updated: 2026-12-17_

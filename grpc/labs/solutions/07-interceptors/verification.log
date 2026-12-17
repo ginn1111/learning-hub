@@ -1,0 +1,26 @@
+# solution (exit 0)
+PASS missing expected 'UNAUTHENTICATED' got 'UNAUTHENTICATED'
+PASS wrong expected 'UNAUTHENTICATED' got 'UNAUTHENTICATED'
+PASS duplicate expected 'UNAUTHENTICATED' got 'UNAUTHENTICATED'
+PASS valid expected 'clip' got 'clip'
+PASS propagate handler error expected 'INVALID_ARGUMENT' got 'INVALID_ARGUMENT'
+PASS only authorized calls reached handler expected ['HANDLER clip', 'HANDLER'] got ['HANDLER clip', 'HANDLER']
+PASS Lab 07: 0 failing checks
+
+# starter (exit 1)
+PASS missing expected 'UNAUTHENTICATED' got 'UNAUTHENTICATED'
+FAIL wrong expected 'UNAUTHENTICATED' got 'wrong'
+FAIL duplicate expected 'UNAUTHENTICATED' got 'duplicate'
+PASS valid expected 'clip' got 'clip'
+PASS propagate handler error expected 'INVALID_ARGUMENT' got 'INVALID_ARGUMENT'
+FAIL only authorized calls reached handler expected ['HANDLER clip', 'HANDLER'] got ['HANDLER wrong', 'HANDLER duplicate', 'HANDLER clip', 'HANDLER']
+FAIL Lab 07: 3 failing checks
+
+# mistake: accept duplicate credentials (exit 1)
+PASS missing expected 'UNAUTHENTICATED' got 'UNAUTHENTICATED'
+PASS wrong expected 'UNAUTHENTICATED' got 'UNAUTHENTICATED'
+FAIL duplicate expected 'UNAUTHENTICATED' got 'duplicate'
+PASS valid expected 'clip' got 'clip'
+PASS propagate handler error expected 'INVALID_ARGUMENT' got 'INVALID_ARGUMENT'
+FAIL only authorized calls reached handler expected ['HANDLER clip', 'HANDLER'] got ['HANDLER duplicate', 'HANDLER clip', 'HANDLER']
+FAIL Lab 07: 2 failing checks
