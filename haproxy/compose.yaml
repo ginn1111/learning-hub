@@ -1,0 +1,11 @@
+services:
+  lab:
+    build: .
+    volumes:
+      - .:/course:ro
+    working_dir: /course/labs
+    command: python3 00-setup/check.py
+  haproxy:
+    image: haproxytech/haproxy-alpine:3.0
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg

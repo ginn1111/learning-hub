@@ -1,0 +1,5 @@
+FROM python:3.12.16-slim-trixie
+RUN apt-get update && apt-get install -y --no-install-recommends haproxy=3.0.11-1+deb13u5 socat && rm -rf /var/lib/apt/lists/*
+WORKDIR /course
+RUN python3 -m venv --without-pip /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"

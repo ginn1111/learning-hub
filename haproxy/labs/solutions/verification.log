@@ -1,0 +1,144 @@
+00-setup starter exit 1
+STOP Activate .venv or run docker compose run --rm lab.
+Check PATH, loopback and temporary directory permissions. See Lab 00 for the Compose fallback.
+
+00-setup solution exit 0
+Python 3.12.16
+HAProxy version 3.0.11-1+deb13u5 2026/11/18 - https://haproxy.org/
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS HTTP GET / expected blue got blue
+PASS Runtime API expected True got True
+PASS Lab 00
+
+00-setup wrong exit 1
+Python 3.12.16
+STOP Install HAProxy 3.0+ and add its sbin directory to PATH.
+Check PATH, loopback and temporary directory permissions. See Lab 00 for the Compose fallback.
+
+01-routing starter exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS / expected blue got blue
+FAIL /preview/job expected green got blue
+STOP Review this step in README.md and try again.
+
+01-routing solution exit 0
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS / expected blue got blue
+PASS /preview/job expected green got green
+PASS /preview/ expected green got green
+PASS /previewish expected blue got blue
+PASS /jobs expected blue got blue
+PASS Lab 01
+
+01-routing wrong exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS / expected blue got blue
+PASS /preview/job expected green got green
+PASS /preview/ expected green got green
+FAIL /previewish expected blue got green
+STOP Review this step in README.md and try again.
+
+02-balance starter exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+Requests ['blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+FAIL counts expected [4, 4] got [8, 0]
+STOP Review this step in README.md and try again.
+
+02-balance solution exit 0
+Unix sockets unavailable. Using temporary loopback TCP.
+Requests ['blue', 'green', 'blue', 'green', 'blue', 'green', 'blue', 'green']
+PASS counts expected [4, 4] got [4, 4]
+PASS alternating expected True got True
+PASS Lab 02
+
+02-balance wrong exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+Requests ['blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+FAIL counts expected [4, 4] got [8, 0]
+STOP Review this step in README.md and try again.
+
+03-health starter exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS healthy expected ['blue', 'green'] got ['blue', 'green']
+FAIL GET /ready returns 503 expected DOWN got UP
+STOP Review this step in README.md and try again.
+
+03-health solution exit 0
+[WARNING]  (100) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (100) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (100) : Server api/green is DOWN, reason: Layer7 wrong status, code: 302, info: "Found", check duration: 2ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 58070)
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/workspace/scratch/3544a4735e29/.t-labs/haproxy/labs/_shared/run.py", line 18, in do_GET
+    self.wfile.write(color.encode())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+[WARNING]  (100) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS healthy expected ['blue', 'green'] got ['blue', 'green']
+PASS GET /ready returns 503 expected DOWN got DOWN
+PASS traffic expected ['blue'] got ['blue']
+PASS GET /ready returns 200 expected UP got UP
+PASS traffic expected ['blue', 'green'] got ['blue', 'green']
+PASS GET /ready returns 302 expected DOWN got DOWN
+PASS traffic expected ['blue'] got ['blue']
+PASS GET /ready returns 200 expected UP got UP
+PASS traffic expected ['blue', 'green'] got ['blue', 'green']
+PASS Lab 03
+
+03-health wrong exit 1
+[WARNING]  (109) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (109) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS healthy expected ['blue', 'green'] got ['blue', 'green']
+PASS GET /ready returns 503 expected DOWN got DOWN
+PASS traffic expected ['blue'] got ['blue']
+PASS GET /ready returns 200 expected UP got UP
+PASS traffic expected ['blue', 'green'] got ['blue', 'green']
+FAIL GET /ready returns 302 expected DOWN got UP
+STOP Review this step in README.md and try again.
+
+04-switch starter exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS initial expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+promote.txt {'blue': ('UP', '100'), 'green': ('UP 1/2', '0')}
+FAIL weights blue/green expected ['0', '100'] got ['100', '0']
+STOP Review this step in README.md and try again.
+
+04-switch solution exit 0
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS initial expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+PASS set weight api/green 100 expected  got 
+PASS set weight api/blue 0 expected  got 
+promote.txt {'blue': ('UP', '0'), 'green': ('UP 1/2', '100')}
+PASS weights blue/green expected ['0', '100'] got ['0', '100']
+PASS new requests expected ['green', 'green', 'green', 'green', 'green', 'green'] got ['green', 'green', 'green', 'green', 'green', 'green']
+PASS set weight api/blue 100 expected  got 
+PASS set weight api/green 0 expected  got 
+rollback.txt {'blue': ('UP', '100'), 'green': ('UP 1/2', '0')}
+PASS weights blue/green expected ['100', '0'] got ['100', '0']
+PASS new requests expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+PASS Lab 04
+
+04-switch wrong exit 1
+[ALERT]    (136) : backend 'api' has no server available!
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS initial expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+PASS set weight api/blue 0 expected  got 
+STOP FAIL expected an active server after every step, got {'blue': ('UP', '0'), 'green': ('UP 1/2', '0')}
+

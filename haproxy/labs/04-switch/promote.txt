@@ -1,0 +1,2 @@
+set weight api/green 100
+set weight api/blue 0
