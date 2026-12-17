@@ -68,7 +68,7 @@ func (lab) Chat(s grpc.BidiStreamingServer[pb.ChatMessage, pb.ChatMessage]) erro
 		if err != nil {
 			return err
 		}
-		if err := s.Send(&pb.ChatMessage{Text: /* TODO: use the exact echo prefix */ msg.GetText()}); err != nil {
+		if err := s.Send(&pb.ChatMessage{Text: "echo: " + msg.GetText()}); err != nil {
 			return err
 		}
 	}
