@@ -25,10 +25,12 @@ A listen section combines a frontend and backend for one service. Keep the secti
 
 Rerun until all three probes and the verification setting pass. Each output pair reports the certificate identity followed by the transport observed by the origin.
 
-## Explain
+## Mastery check
 
 1. Which listener prevents HAProxy from routing by HTTP path? Why?
 2. Which listener uses two independent TLS handshakes? Who verifies the origin?
 3. Retry · Can encrypted traffic alone prove you reached the intended origin?
 
 [HAProxy TLS basics](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/security/ssl-tls/basics-enable-tls/) · [Configuration manual, listen, bind, verifyhost](https://docs.haproxy.org/3.0/configuration.html)
+
+_Updated: 2026-12-17_

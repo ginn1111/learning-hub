@@ -4,7 +4,13 @@
 
 ## Get ready
 
-Requires **Go 1.23+**, **Python 3.10–3.14** with venv (3.12 recommended), and **Make**. Verified on Go 1.24.5 and Python 3.12.16 on Linux. Setup installs the pinned generators and libraries; no standalone protoc is needed. Run these commands from this directory:
+Requires **Go 1.23+**, **Python 3.10–3.14** with venv (3.12 recommended), and **Make**. Verified on Linux with Go 1.24.5 + Python 3.12.16 and with Go 1.27.5 + Python 3.12.3. On Debian and Ubuntu, install `python3.12-venv` first (see Lab 00). Setup installs the pinned generators and libraries; no standalone protoc is needed. Work on a `learn/grpc` branch, never on `main` (see [Usage](../README.md#usage)). Run these commands from this directory:
+
+~~~sh
+git switch -c learn/grpc main
+~~~
+
+Then:
 
 ~~~sh
 go version
@@ -31,6 +37,8 @@ Run **python3 check.py** from inside the current lab. It builds your Go code, ca
 | [4. Bidirectional streaming](labs/04-bidi/README.md) | Let requests and replies advance independently. | Core Concepts and Go/Python basics | The first echo arrives before the second message is sent. |
 | [5. Deadlines and cancellation](labs/05-deadlines-cancellation/README.md) | Show that an ended call also stops server work. | Deadlines, Cancellation, Status Codes | Both client errors and prompt Go handler exit are observed. |
 
-Don't move on until your checker passes and you can explain the two questions in the current lab. If you get stuck, share the first FAIL line and what you tried. After a correction, try the spare question rather than repeating your first answer.
+Don't move on until your checker passes and you pass the lab's **Mastery check**. The tutor asks the questions one at a time, and grades them against `labs/solutions/ANSWERS.md`. After a miss, the tutor explains the gap and asks the Retry question. Then write the lab's `NOTES.md` and commit it as `grpc NN-topic: pass`. If you get stuck, share the first FAIL line and what you tried. Each lab folder has a `COMPONENTS.md` that says which files to edit. Reference code and each lab's `verification.log` (checker runs against the solution, the starter and a classic mistake) live in `labs/solutions/`. Open them only after you finish.
 
 **Advanced (not covered):** TLS/mTLS, auth and metadata, interceptors, health and reflection, schema evolution, retry policies and load balancing.
+
+_Updated: 2026-12-17_

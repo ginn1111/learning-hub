@@ -6,6 +6,10 @@ An ACL names a condition. For example, `acl docs path_beg /docs/` tests the star
 
 Send paths beginning with /preview/ to candidate. Keep /previewish and all other paths on stable. Keep both existing server addresses. Rerun the check.
 
+## Mastery check
+
 1. Which section receives the connection?
 2. Why is the slash after preview important?
 3. Retry · Predict the destination for /preview without a trailing slash.
+
+_Updated: 2026-12-17_

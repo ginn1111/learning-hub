@@ -1,0 +1,35 @@
+# Lab 02-server-stream · verified 2026-12-17 on go1.27.5, Python 3.12.3
+
+## solution
+$ python3 check.py ../solutions/02-server-stream
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS progress in order: expected [0, 25, 50, 75, 100]; got [0, 25, 50, 75, 100]
+PASS empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([], 'INVALID_ARGUMENT')
+PASS Lab 02: 0 failing checks
+exit 0
+
+## starter
+$ python3 check.py 
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+FAIL progress in order: expected [0, 25, 50, 75, 100]; got [0]
+FAIL empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([0], 'OK')
+FAIL Lab 02: 2 failing checks
+exit 1
+
+## wrong
+Classic mistake (diff against the solution):
+    -	if req.GetId() == "" {
+    -		return status.Error(codes.InvalidArgument, "job ID is required")
+    -	}
+    +		if req.GetId() == "" {
+    +			return status.Error(codes.InvalidArgument, "job ID is required")
+    +		}
+$ python3 check.py ../.wrong-tmp/02-server-stream
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS progress in order: expected [0, 25, 50, 75, 100]; got [0, 25, 50, 75, 100]
+FAIL empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([0], 'INVALID_ARGUMENT')
+FAIL Lab 02: 1 failing checks
+exit 1

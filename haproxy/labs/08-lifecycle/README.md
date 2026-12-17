@@ -28,8 +28,10 @@ Edit only the two TODOs in haproxy.cfg. Keep both initial weights and all placeh
 
 The snapshot is temporary. In a deployment, refresh it when state changes and store it where the replacement process can read it. A stale snapshot can restore an older rollout. See the [management guide on stopping and reloading](https://docs.haproxy.org/3.0/management.html).
 
-## Check your understanding
+## Mastery check
 
 1. Which process finishes an in-flight session during a graceful reload?
 2. If the checker omitted the snapshot export entirely, which server would receive new requests after reload?
 3. Retry · You saved a green snapshot, then rolled back to blue in memory. What could happen on restart if the snapshot stays unchanged?
+
+_Updated: 2026-12-17_

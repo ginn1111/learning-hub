@@ -9,3 +9,5 @@ Method: WebSearch and WebFetch (the gemini-notebookcli executable was not instal
 - [gRPC Status Codes](https://grpc.io/docs/guides/status-codes/), Full list. Used for INVALID_ARGUMENT, DEADLINE_EXCEEDED, and CANCELLED.
 - [gRPC Deadlines](https://grpc.io/docs/guides/deadlines/), Deadlines on the Client and Server. Used for Python call budgets and stopping Go work.
 - [gRPC Cancellation](https://grpc.io/docs/guides/cancellation/), Overview. Used for explicit client cancellation and cooperative Go cleanup.
+
+_Updated: 2026-12-17_

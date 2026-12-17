@@ -5,3 +5,5 @@
 3. HAProxy could reload the stale green weights. Refresh the snapshot after rollback.
 
 Run `python3 check.py ../solutions/08-lifecycle` in the starter folder. The second case in verification.log declared the shared path but omitted the load directive. It lost the promotion on reload and restart.
+
+_Updated: 2026-12-17_

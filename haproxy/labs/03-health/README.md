@@ -6,6 +6,10 @@ Edit backend api in haproxy.cfg. Keep check on each server. inter sets the inter
 
 Use GET /ready and accept only 200. Rerun. Green cycles through 503, 200, 302 and 200. Watch both status and traffic.
 
+## Mastery check
+
 1. Why can a TCP check miss a broken dependency?
 2. Why test a redirect as well as a 503?
 3. Retry · With fall 2, what happens after one failed check followed by a success on an UP server?
+
+_Updated: 2026-12-17_

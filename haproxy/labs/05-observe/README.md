@@ -33,3 +33,5 @@ For example, a single server entry could look like `"blue": ("UP", 75, 4)`. The 
 3. Retry · Blue has scur 0 and stot 540. How many sessions are still open on blue?
 
 References · [show info](https://www.haproxy.com/documentation/haproxy-runtime-api/reference/show-info/) and [show stat](https://www.haproxy.com/documentation/haproxy-runtime-api/reference/show-stat/).
+
+_Updated: 2026-12-17_

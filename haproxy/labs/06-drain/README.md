@@ -24,10 +24,12 @@ Rerun the check. Pass when the held request finishes on blue, green serves new r
 
 The checker keeps both processes alive. During a real deployment, allow time for active sessions to finish before you stop the old process. Check application work that HAProxy cannot see, such as background jobs. Set a drain deadline. For long-lived WebSockets, plan a graceful close and client reconnection if the deadline expires. The application also needs time to finish its own shutdown after it receives a stop signal.
 
-## Questions
+## Mastery check
 
 1. Why might blue have a positive `scur` even when all new requests reach green?
 2. Which state lets you keep observing blue's readiness while it is out of rotation?
 3. Retry · If blue has zero sessions but an export is still running in the background, what else should the deployment check?
 
 [HAProxy Runtime API · Change a server’s state](https://www.haproxy.com/documentation/haproxy-runtime-api/reference/set-server/)
+
+_Updated: 2026-12-17_

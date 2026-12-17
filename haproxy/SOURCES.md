@@ -17,3 +17,5 @@ Official pages retrieved with web search and page retrieval.
 - H · [TLS basics](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/security/ssl-tls/basics-enable-tls/) — frontend and origin encryption for Lab 07. See A for mode tcp, ssl, crt, ca-file and verifyhost.
 - I · [Management guide](https://docs.haproxy.org/3.0/management.html) — process control, graceful reload and Runtime API in Labs 05–09.
 - J · [show servers state](https://www.haproxy.com/documentation/haproxy-runtime-api/reference/show-servers-state/) — exporting the snapshot in Lab 08. See A for server-state-file and load-server-state-from-file.
+
+_Updated: 2026-12-17_

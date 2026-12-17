@@ -30,3 +30,5 @@ A timeout needs follow-up. In a real rollout, alert an operator or schedule a re
 1. Why run a smoke test after green has passed readiness?
 2. What could happen to a viewer if the script treats a drain timeout as success?
 3. Retry · If HAProxy restarts after blue has stopped, what must be true of its startup configuration?
+
+_Updated: 2026-12-17_

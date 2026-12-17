@@ -17,3 +17,5 @@ To check reference work from a lab, run e.g. `python3 check.py ../solutions/01-r
 - [09-deploy](09-deploy/ANSWERS.md)
 
 The additional wrong cases use cumulative sessions, skip maintenance, omit origin verification, omit snapshot loading and stop a busy server.
+
+_Updated: 2026-12-17_

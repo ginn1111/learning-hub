@@ -36,6 +36,10 @@ The frontend listens for client requests. The backend lists destinations. The ad
 
 Optional native experiment with socat installed via brew or apt. Run `env LIVE=1 python3 -u check.py`. In a second terminal use curl with the printed URL. For a Unix socket, substitute the printed path in `echo 'show info' | socat stdio UNIX-CONNECT:/path/to/admin.sock`. Stop with Ctrl+C. Live mode skips grading.
 
+## Mastery check
+
 1. Which interface should a browser use?
 2. What does a successful show info prove?
 3. Retry · If the admin socket is inaccessible, what separate test checks the data path?
+
+_Updated: 2026-12-17_

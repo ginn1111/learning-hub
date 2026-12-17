@@ -1,0 +1,37 @@
+# Lab 03-client-stream · verified 2026-12-17 on go1.27.5, Python 3.12.3
+
+## solution
+$ python3 check.py ../solutions/03-client-stream
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS progress in order: expected [0, 25, 50, 75, 100]; got [0, 25, 50, 75, 100]
+PASS empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([], 'INVALID_ARGUMENT')
+PASS binary upload (chunks, bytes): expected (3, 6); got (3, 6)
+PASS empty upload (chunks, bytes): expected (0, 0); got (0, 0)
+PASS Lab 03: 0 failing checks
+exit 0
+
+## starter
+$ python3 check.py 
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS progress in order: expected [0, 25, 50, 75, 100]; got [0, 25, 50, 75, 100]
+PASS empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([], 'INVALID_ARGUMENT')
+FAIL binary upload (chunks, bytes): expected (3, 6); got (3, 0)
+PASS empty upload (chunks, bytes): expected (0, 0); got (0, 0)
+FAIL Lab 03: 1 failing checks
+exit 1
+
+## wrong
+Classic mistake (diff against the solution):
+    -		out.TotalBytes += uint64(len(chunk.GetData()))
+    +		out.TotalBytes = uint64(len(chunk.GetData()))
+$ python3 check.py ../.wrong-tmp/03-client-stream
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS progress in order: expected [0, 25, 50, 75, 100]; got [0, 25, 50, 75, 100]
+PASS empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([], 'INVALID_ARGUMENT')
+FAIL binary upload (chunks, bytes): expected (3, 6); got (3, 1)
+PASS empty upload (chunks, bytes): expected (0, 0); got (0, 0)
+FAIL Lab 03: 1 failing checks
+exit 1

@@ -1,0 +1,48 @@
+# Lab 04-bidi · verified 2026-12-17 on go1.27.5, Python 3.12.3
+
+## solution
+$ python3 check.py ../solutions/04-bidi
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS progress in order: expected [0, 25, 50, 75, 100]; got [0, 25, 50, 75, 100]
+PASS empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([], 'INVALID_ARGUMENT')
+PASS binary upload (chunks, bytes): expected (3, 6); got (3, 6)
+PASS empty upload (chunks, bytes): expected (0, 0); got (0, 0)
+PASS bidi before client half-close: expected ['echo: one', 'echo: two']; got ['echo: one', 'echo: two']
+PASS Lab 04: 0 failing checks
+exit 0
+
+## starter
+$ python3 check.py 
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS progress in order: expected [0, 25, 50, 75, 100]; got [0, 25, 50, 75, 100]
+PASS empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([], 'INVALID_ARGUMENT')
+PASS binary upload (chunks, bytes): expected (3, 6); got (3, 6)
+PASS empty upload (chunks, bytes): expected (0, 0); got (0, 0)
+FAIL bidi before client half-close: expected ['echo: one', 'echo: two']; got ['one', 'two']
+FAIL Lab 04: 1 failing checks
+exit 1
+
+## wrong
+Classic mistake (diff against the solution):
+    +	var seen []string
+    +			for _, t := range seen {
+    +				if err := s.Send(&pb.ChatMessage{Text: "echo: " + t}); err != nil {
+    +					return err
+    +				}
+    +			}
+    -		if err := s.Send(&pb.ChatMessage{Text: "echo: " + msg.GetText()}); err != nil {
+    -			return err
+    -		}
+    +		seen = append(seen, msg.GetText())
+$ python3 check.py ../.wrong-tmp/04-bidi
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS progress in order: expected [0, 25, 50, 75, 100]; got [0, 25, 50, 75, 100]
+PASS empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([], 'INVALID_ARGUMENT')
+PASS binary upload (chunks, bytes): expected (3, 6); got (3, 6)
+PASS empty upload (chunks, bytes): expected (0, 0); got (0, 0)
+FAIL bidi before client half-close: expected ['echo: one', 'echo: two']; got 'DEADLINE_EXCEEDED'
+FAIL Lab 04: 1 failing checks
+exit 1

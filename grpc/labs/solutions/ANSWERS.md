@@ -1,11 +1,41 @@
-# Concept checks
+# gRPC · Answer key
 
-0. The same service and message definitions drive both bindings. A live call proves that routing, encoding and decoding work together. Retry — run `make generate` at the root.
+Grade each answer against the key below. A learner's answer passes if it names the idea in **bold**, in their own words. Each lab's `verification.log`, next to its reference code, holds the checker runs against the solution, the starter and a classic mistake.
 
+## 00 · Setup
 
-1. **Unary.** With Go fixed but the Python client still hard-coded, both calls return demo. The .proto service and message declarations drive generation for both languages; the generated bindings route the call, while main.go implements it. **Spare:** If the Python stub is generated correctly but the server isn't running, is changing the proto the right first step? **Key:** No, check whether the channel can reach a running server.
-2. **Server stream.** One request; the server sends zero or more responses. A message proves only that part of the stream arrived; the call can still end in error. **Spare:** Where might an exception occur in synchronous Python: before creating the iterator, or in the loop? **Key:** A remote failure can surface during iteration.
-3. **Client stream.** EOF indicates the client closed its sending side normally. Each chunk has a byte length that can be added before discarding that chunk. **Spare:** Should a connection error be treated like EOF and return a summary? **Key:** No, propagate the error instead of reporting an incomplete upload as successful.
-4. **Bidi.** The client waits for reply one before advancing; a server waiting for EOF cannot send that first reply. gRPC preserves order within each direction but does not pair requests and replies one-for-one; pairing is our app's rule. **Spare:** Could a server emit two replies for a single request? **Key:** Yes, if the application protocol allows it.
-5. **Deadlines.** The client enforces its own budget, while the handler must cooperate with the context to stop work. CANCELLED here is explicit user-code action; DEADLINE_EXCEEDED means the budget expired. **Spare:** Does a timeout prove that the database write didn't happen? **Key:** No, side effects may have already happened; cancellation is not rollback.
+1. One `.proto` file is the single contract. **Both bindings are generated from the same service and message definitions**, so the two languages can't drift apart on field names or numbers.
+2. **A live call over loopback proves that routing, encoding and decoding work together.** Version checks only prove that the tools exist.
+3. Retry · **`make generate`** from the topic root. It regenerates both the Go and the Python bindings.
 
+## 01 · Unary
+
+1. **Both calls return `demo`**, the constant Python still sends. Go faithfully echoes whatever arrives, so the check still fails.
+2. **The `.proto` service and message declarations.** Generation produces the Python stub and the Go server interface from it. The generated bindings route the call; `main.go` implements it.
+3. Retry · **No.** The contract is fine. **First check whether the channel can reach a running server** (the address, and whether the process is up).
+
+## 02 · Server streaming
+
+1. **One request.** The server then sends zero or more responses.
+2. **No.** A message proves only that part of the stream arrived. **The call can still end with an error status** after it.
+3. Retry · **In the loop.** A remote failure surfaces while you iterate, not when the iterator is created.
+
+## 03 · Client streaming
+
+1. **The client closed its sending side normally** (half-close). The upload is complete, so it's time to send the summary.
+2. **Each chunk's length can be added to a running total before the chunk is discarded.** Nothing needs to be kept in memory.
+3. Retry · **No.** Return the error. Treating a broken stream like EOF would **report an incomplete upload as successful**.
+
+## 04 · Bidirectional streaming
+
+1. The client waits for reply one before it sends message two. **A server that waits for EOF never sends reply one**, so both sides wait until the deadline.
+2. **No.** gRPC keeps order within each direction but **doesn't pair requests with replies**. One-for-one pairing is this app's rule.
+3. Retry · **Yes**, if the application protocol allows it. The directions are independent.
+
+## 05 · Deadlines and cancellation
+
+1. **The client enforces its own deadline** and gives up on its side. Stopping the server's work needs **the handler to cooperate with its context**.
+2. **`CANCELLED` means user code ended the call explicitly** (`call.cancel()`). **`DEADLINE_EXCEEDED` means the time budget ran out.**
+3. Retry · **No.** Side effects may already have happened. **Cancellation is not rollback.**
+
+_Updated: 2026-12-17_

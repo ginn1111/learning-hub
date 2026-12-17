@@ -4,9 +4,12 @@ Assumes basic shell commands, HTTP paths and status codes. Labs 05 and 09 includ
 
 ## Continue from Lab 04
 
-From the repository root, run Lab 00 to check your setup, then start Lab 05. Keep any local answers on a separate branch before updating your checkout.
+Work on your `learn/haproxy` branch, never on `main`. See [Usage](../README.md#usage) for the branch model and the lab loop. Bring in the new labs, run Lab 00 to check your setup, then start Lab 05.
 
 ~~~sh
+git fetch origin
+git switch learn/haproxy || git switch -c learn/haproxy origin/main
+git merge origin/main
 cd haproxy
 docker compose build
 docker compose run --rm lab
@@ -15,7 +18,7 @@ docker compose run --rm lab python3 05-observe/check.py
 
 Edit labs/05-observe/observe.py on your host. Rerun the last command after each edit. An empty report is the expected first failure. The project mounts the current directory read-only in the container. You only need to rebuild for image changes.
 
-Native users and new learners can start with [Lab 00](labs/00-setup/README.md). Run python3 check.py inside each exercise directory. Each exercise starts independently. This checkout retains completed work for Labs 00–04. The starters for Labs 05–09 should fail until you finish each exercise. When the check passes, answer the two questions. After a miss, revisit the directive and try the retry question. Keys, examples and per-lab test logs are in labs/solutions/.
+Native users and new learners can start with [Lab 00](labs/00-setup/README.md). Run python3 check.py inside each exercise directory. Each exercise starts independently. This checkout retains completed work for Labs 00–04. The starters for Labs 05–09 should fail until you finish each exercise. When the check passes, have the tutor interview you on the lab's Mastery check, one question at a time. After a miss, the tutor explains the gap and asks the Retry question. Then write the lab's `NOTES.md` and commit it as `haproxy NN-topic: pass`. Keys, examples and per-lab test logs are in labs/solutions/. Open them only after you finish.
 
 ## Course map
 
@@ -41,3 +44,5 @@ This revision also fixes the Lab 03 mock server by sending an empty readiness re
 ## Advanced (not covered)
 
 Sticky sessions, mutual TLS, DNS discovery, distributed deployment locking, long-lived WebSocket migration, rate limits and performance tuning.
+
+_Updated: 2026-12-17_

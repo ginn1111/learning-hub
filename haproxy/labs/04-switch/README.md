@@ -6,6 +6,10 @@ The Runtime API accepts `set weight BACKEND/SERVER VALUE`. Use api as the backen
 
 Write two commands in each file. Finish promotion with green alone serving new requests. Finish rollback with blue alone. After every command at least one UP server must have positive weight. A short overlap is allowed. The checker reads show stat CSV by column name and samples six fresh requests after each switch. Both servers are healthy in this exercise. In a real rollout confirm target readiness first.
 
+## Mastery check
+
 1. Why inspect both status and weight?
 2. What happens if both weights become zero between commands?
 3. Retry · Which release gets traffic after a fresh start from the unchanged config?
+
+_Updated: 2026-12-17_

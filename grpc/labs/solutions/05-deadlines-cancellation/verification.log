@@ -1,0 +1,60 @@
+# Lab 05-deadlines-cancellation · verified 2026-12-17 on go1.27.5, Python 3.12.3
+
+## solution
+$ python3 check.py ../solutions/05-deadlines-cancellation
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS progress in order: expected [0, 25, 50, 75, 100]; got [0, 25, 50, 75, 100]
+PASS empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([], 'INVALID_ARGUMENT')
+PASS binary upload (chunks, bytes): expected (3, 6); got (3, 6)
+PASS empty upload (chunks, bytes): expected (0, 0); got (0, 0)
+PASS bidi before client half-close: expected ['echo: one', 'echo: two']; got ['echo: one', 'echo: two']
+PASS slow unary with enough time: expected 'clip-42'; got 'clip-42'
+PASS client deadline: expected 'DEADLINE_EXCEEDED'; got 'DEADLINE_EXCEEDED'
+PASS Go stops deadline work: expected 'STOP get'; got 'STOP get'
+PASS client cancellation: expected (0, 'CANCELLED'); got (0, 'CANCELLED')
+PASS Go stops cancelled work: expected 'STOP watch'; got 'STOP watch'
+PASS Lab 05: 0 failing checks
+exit 0
+
+## starter
+$ python3 check.py 
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS progress in order: expected [0, 25, 50, 75, 100]; got [0, 25, 50, 75, 100]
+PASS empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([], 'INVALID_ARGUMENT')
+PASS binary upload (chunks, bytes): expected (3, 6); got (3, 6)
+PASS empty upload (chunks, bytes): expected (0, 0); got (0, 0)
+PASS bidi before client half-close: expected ['echo: one', 'echo: two']; got ['echo: one', 'echo: two']
+PASS slow unary with enough time: expected 'clip-42'; got 'clip-42'
+PASS client deadline: expected 'DEADLINE_EXCEEDED'; got 'DEADLINE_EXCEEDED'
+FAIL Go stops deadline work: expected 'STOP get'; got None
+PASS client cancellation: expected (0, 'CANCELLED'); got (0, 'CANCELLED')
+FAIL Go stops cancelled work: expected 'STOP watch'; got None
+FAIL Lab 05: 2 failing checks
+exit 1
+
+## wrong
+Classic mistake (diff against the solution):
+    -	select {
+    -	case <-ctx.Done():
+    +	<-timer.C
+    +	if ctx.Err() != nil {
+    -	case <-timer.C:
+    -		return nil
+    +	return nil
+$ python3 check.py ../.wrong-tmp/05-deadlines-cancellation
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS progress in order: expected [0, 25, 50, 75, 100]; got [0, 25, 50, 75, 100]
+PASS empty ID (updates, status): expected ([], 'INVALID_ARGUMENT'); got ([], 'INVALID_ARGUMENT')
+PASS binary upload (chunks, bytes): expected (3, 6); got (3, 6)
+PASS empty upload (chunks, bytes): expected (0, 0); got (0, 0)
+PASS bidi before client half-close: expected ['echo: one', 'echo: two']; got ['echo: one', 'echo: two']
+PASS slow unary with enough time: expected 'clip-42'; got 'clip-42'
+PASS client deadline: expected 'DEADLINE_EXCEEDED'; got 'DEADLINE_EXCEEDED'
+FAIL Go stops deadline work: expected 'STOP get'; got None
+PASS client cancellation: expected (0, 'CANCELLED'); got (0, 'CANCELLED')
+FAIL Go stops cancelled work: expected 'STOP watch'; got None
+FAIL Lab 05: 2 failing checks
+exit 1

@@ -1,0 +1,25 @@
+# Lab 01-unary · verified 2026-12-17 on go1.27.5, Python 3.12.3
+
+## solution
+$ python3 check.py ../solutions/01-unary
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+PASS unary job ID: expected 'preview'; got 'preview'
+PASS Lab 01: 0 failing checks
+exit 0
+
+## starter
+$ python3 check.py 
+FAIL unary job ID: expected 'clip-42'; got 'starter'
+FAIL unary job ID: expected 'preview'; got 'starter'
+FAIL Lab 01: 2 failing checks
+exit 1
+
+## wrong
+Classic mistake (diff against the solution):
+    -    return stub.GetJob(pb.GetJobRequest(id=job_id, delay_ms=delay_ms), timeout=timeout)
+    +    return stub.GetJob(pb.GetJobRequest(id="clip-42", delay_ms=delay_ms), timeout=timeout)
+$ python3 check.py ../.wrong-tmp/01-unary
+PASS unary job ID: expected 'clip-42'; got 'clip-42'
+FAIL unary job ID: expected 'preview'; got 'clip-42'
+FAIL Lab 01: 1 failing checks
+exit 1
