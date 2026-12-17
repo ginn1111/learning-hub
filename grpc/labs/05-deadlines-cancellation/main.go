@@ -86,7 +86,14 @@ func (lab) Chat(s grpc.BidiStreamingServer[pb.ChatMessage, pb.ChatMessage]) erro
 }
 
 func wait(ctx context.Context, ms uint32, name string) error {
-	// TODO: stop early when the call context is done and print STOP plus the name.
-	time.Sleep(time.Duration(ms) * time.Millisecond)
+	timer := time.NewTimer(time.Duration(ms) * time.Millisecond)
+	defer timer.Stop()
+
+	select {
+	case <-timer.C:
+	case <-ctx.Done():
+		fmt.Println("STOP", name)
+		return status.FromContextError(ctx.Err()).Err()
+	}
 	return nil
 }
