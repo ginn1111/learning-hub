@@ -1,5 +1,5 @@
 import csv, http.client, os, re, shutil, socket, subprocess, sys, tempfile, threading, time
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 def require(ok, message):
@@ -13,12 +13,23 @@ def check(label, expected, got):
 def backend(color):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            self.send_response(self.server.health if self.path == '/ready' else 200)
+            if self.path == '/ready':
+                self.send_response(self.server.health)
+                self.send_header('Content-Length','0')
+                self.end_headers()
+                return
+            if self.path == '/hold' and color == 'blue':
+                self.server.started.set()
+                self.server.release.wait(4)
+            self.send_response(500 if self.path=='/smoke' and self.server.broken else 200)
             self.end_headers()
             self.wfile.write(color.encode())
         def log_message(self,*args): pass
-    server = HTTPServer(('127.0.0.1',0),Handler)
+    server = ThreadingHTTPServer(('127.0.0.1',0),Handler)
     server.health = 200
+    server.broken = False
+    server.started = threading.Event()
+    server.release = threading.Event()
     threading.Thread(target=server.serve_forever,daemon=True).start()
     return server
 
@@ -52,13 +63,20 @@ def main(n):
     version=subprocess.check_output(['haproxy','-v'],text=True).splitlines()[0]
     if not n: print(version)
     require(int(version.split()[2].split('.')[0])>=3,'Install HAProxy 3.0+ or use Compose.')
-    cfg=(root/'haproxy.cfg').read_text()
+    template=Path(sys.argv[0]).resolve().parent if n in (5,6,9) else root
+    if n==0:
+        require(shutil.which('openssl'),'Install OpenSSL 3.x and add its bin directory to PATH for Lab 07.')
+        sslver=subprocess.check_output(['openssl','version'],text=True).strip()
+        print(sslver)
+        require(sslver.startswith('OpenSSL 3.'),'Use OpenSSL 3.x for Lab 07. On macOS see README.md.')
+        require('+OPENSSL' in subprocess.check_output(['haproxy','-vv'],text=True),'Install a TLS-enabled HAProxy build for Lab 07.')
+    cfg=(template/'haproxy.cfg').read_text()
     blue,green=backend('blue'),backend('green')
     with socket.socket() as probe:
         probe.bind(('127.0.0.1',0))
         port=probe.getsockname()[1]
     def get(path='/'):
-        conn=http.client.HTTPConnection('127.0.0.1',port,timeout=2)
+        conn=http.client.HTTPConnection('127.0.0.1',port,timeout=6)
         conn.request('GET',path)
         response=conn.getresponse()
         data=response.read().decode()
@@ -124,6 +142,9 @@ def main(n):
                     print(file,state)
                     check('weights blue/green',['100','0'] if color=='blue' else ['0','100'],[state[c][1] for c in ('blue','green')])
                     check('new requests',[color]*6,sample())
+            if n in (5,6,9):
+                from practice import grade
+                grade(n,root,blue,green,get)
             print('PASS Lab %02d'%n)
         finally:
             if proc.poll() is None: proc.terminate()

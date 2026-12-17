@@ -1,0 +1,17 @@
+starter exit 1
+STOP Activate .venv or run docker compose run --rm lab.
+Check PATH, loopback and temporary directory permissions. See Lab 00 for the Compose fallback.
+
+wrong exit 1
+Python 3.12.16
+STOP Install HAProxy 3.0+ and add its sbin directory to PATH.
+Check PATH, loopback and temporary directory permissions. See Lab 00 for the Compose fallback.
+
+solution exit 0
+Python 3.12.16
+HAProxy version 3.0.11-1+deb13u5 2026/11/18 - https://haproxy.org/
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS HTTP GET / expected blue got blue
+PASS Runtime API expected True got True
+PASS Lab 00

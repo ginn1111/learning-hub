@@ -1,0 +1,34 @@
+starter exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS healthy expected ['blue', 'green'] got ['blue', 'green']
+FAIL GET /ready returns 503 expected DOWN got UP
+STOP Review this step in README.md and try again.
+
+wrong exit 1
+[WARNING]  (305) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (305) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS healthy expected ['blue', 'green'] got ['blue', 'green']
+PASS GET /ready returns 503 expected DOWN got DOWN
+PASS traffic expected ['blue'] got ['blue']
+PASS GET /ready returns 200 expected UP got UP
+PASS traffic expected ['blue', 'green'] got ['blue', 'green']
+FAIL GET /ready returns 302 expected DOWN got UP
+STOP Review this step in README.md and try again.
+
+solution exit 0
+[WARNING]  (559) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (559) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (559) : Server api/green is DOWN, reason: Layer7 wrong status, code: 302, info: "Found", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (559) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS healthy expected ['blue', 'green'] got ['blue', 'green']
+PASS GET /ready returns 503 expected DOWN got DOWN
+PASS traffic expected ['blue'] got ['blue']
+PASS GET /ready returns 200 expected UP got UP
+PASS traffic expected ['blue', 'green'] got ['blue', 'green']
+PASS GET /ready returns 302 expected DOWN got DOWN
+PASS traffic expected ['blue'] got ['blue']
+PASS GET /ready returns 200 expected UP got UP
+PASS traffic expected ['blue', 'green'] got ['blue', 'green']
+PASS Lab 03

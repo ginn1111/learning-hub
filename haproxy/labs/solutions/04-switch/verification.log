@@ -1,0 +1,28 @@
+starter exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS initial expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+promote.txt {'blue': ('UP', '100'), 'green': ('UP 1/2', '0')}
+FAIL weights blue/green expected ['0', '100'] got ['100', '0']
+STOP Review this step in README.md and try again.
+
+wrong exit 1
+[ALERT]    (174) : backend 'api' has no server available!
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS initial expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+PASS set weight api/blue 0 expected  got 
+STOP FAIL expected an active server after every step, got {'blue': ('UP', '0'), 'green': ('UP 1/2', '0')}
+
+solution exit 0
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS initial expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+PASS set weight api/green 100 expected  got 
+PASS set weight api/blue 0 expected  got 
+promote.txt {'blue': ('UP', '0'), 'green': ('UP 1/2', '100')}
+PASS weights blue/green expected ['0', '100'] got ['0', '100']
+PASS new requests expected ['green', 'green', 'green', 'green', 'green', 'green'] got ['green', 'green', 'green', 'green', 'green', 'green']
+PASS set weight api/blue 100 expected  got 
+PASS set weight api/green 0 expected  got 
+rollback.txt {'blue': ('UP', '100'), 'green': ('UP 1/2', '0')}
+PASS weights blue/green expected ['100', '0'] got ['100', '0']
+PASS new requests expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+PASS Lab 04

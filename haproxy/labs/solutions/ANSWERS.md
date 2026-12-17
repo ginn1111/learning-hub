@@ -7,3 +7,13 @@
 - 04 · Health and traffic allocation are separate. With no eligible server, fresh requests can receive 503. A fresh start restores blue from the config.
 
 To check reference work from a lab, run e.g. `python3 check.py ../solutions/01-routing`. Setup takes no argument. Verification cases in verification.log use an inactive environment, missing binary, overly broad prefix, first-server policy, implicit redirect acceptance and reversed promotion order.
+
+## Operations lab keys
+
+- [05-observe](05-observe/ANSWERS.md)
+- [06-drain](06-drain/ANSWERS.md)
+- [07-tls](07-tls/ANSWERS.md)
+- [08-lifecycle](08-lifecycle/ANSWERS.md)
+- [09-deploy](09-deploy/ANSWERS.md)
+
+The additional wrong cases use cumulative sessions, skip maintenance, omit origin verification, omit snapshot loading and stop a busy server.

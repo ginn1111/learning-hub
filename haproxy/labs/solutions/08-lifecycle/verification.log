@@ -1,0 +1,33 @@
+starter exit 1
+[WARNING]  (359) : Proxy web stopped (cumulated conns: FE: 8, BE: 0).
+[WARNING]  (359) : Proxy api stopped (cumulated conns: FE: 0, BE: 8).
+PASS cold start expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+PASS runtime switch expected green x4 got ['green', 'green', 'green', 'green']
+FAIL graceful reload with snapshot expected green x4 got ['blue', 'blue', 'blue', 'blue']
+FAIL restart with snapshot expected green x4 got ['blue', 'blue', 'blue', 'blue']
+PASS restart without snapshot expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+STOP Check both snapshot directives and their scopes.
+
+wrong exit 1
+[NOTICE]   (383) : config : config: Can't open global server state file '/tmp/tmpygslg6xo/servers.state': No such file or directory
+[WARNING]  (383) : Proxy web stopped (cumulated conns: FE: 8, BE: 0).
+[WARNING]  (383) : Proxy api stopped (cumulated conns: FE: 0, BE: 8).
+[NOTICE]   (398) : config : config: Can't open global server state file '/tmp/tmpygslg6xo/servers.state': No such file or directory
+PASS cold start expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+PASS runtime switch expected green x4 got ['green', 'green', 'green', 'green']
+FAIL graceful reload with snapshot expected green x4 got ['blue', 'blue', 'blue', 'blue']
+FAIL restart with snapshot expected green x4 got ['blue', 'blue', 'blue', 'blue']
+PASS restart without snapshot expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+STOP Check both snapshot directives and their scopes.
+
+solution exit 0
+[NOTICE]   (407) : config : config: Can't open global server state file '/tmp/tmpjwsalobn/servers.state': No such file or directory
+[WARNING]  (407) : Proxy web stopped (cumulated conns: FE: 8, BE: 0).
+[WARNING]  (407) : Proxy api stopped (cumulated conns: FE: 0, BE: 8).
+[NOTICE]   (423) : config : config: Can't open global server state file '/tmp/tmpjwsalobn/servers.state': No such file or directory
+PASS cold start expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+PASS runtime switch expected green x4 got ['green', 'green', 'green', 'green']
+PASS graceful reload with snapshot expected green x4 got ['green', 'green', 'green', 'green']
+PASS restart with snapshot expected green x4 got ['green', 'green', 'green', 'green']
+PASS restart without snapshot expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+PASS Lab 08

@@ -1,27 +1,39 @@
-00-setup starter exit 1
+
+00-setup
+starter exit 1
 STOP Activate .venv or run docker compose run --rm lab.
 Check PATH, loopback and temporary directory permissions. See Lab 00 for the Compose fallback.
 
-00-setup solution exit 0
+wrong exit 1
+Python 3.12.16
+STOP Install HAProxy 3.0+ and add its sbin directory to PATH.
+Check PATH, loopback and temporary directory permissions. See Lab 00 for the Compose fallback.
+
+solution exit 0
 Python 3.12.16
 HAProxy version 3.0.11-1+deb13u5 2026/11/18 - https://haproxy.org/
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
 Unix sockets unavailable. Using temporary loopback TCP.
 PASS HTTP GET / expected blue got blue
 PASS Runtime API expected True got True
 PASS Lab 00
 
-00-setup wrong exit 1
-Python 3.12.16
-STOP Install HAProxy 3.0+ and add its sbin directory to PATH.
-Check PATH, loopback and temporary directory permissions. See Lab 00 for the Compose fallback.
-
-01-routing starter exit 1
+01-routing
+starter exit 1
 Unix sockets unavailable. Using temporary loopback TCP.
 PASS / expected blue got blue
 FAIL /preview/job expected green got blue
 STOP Review this step in README.md and try again.
 
-01-routing solution exit 0
+wrong exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS / expected blue got blue
+PASS /preview/job expected green got green
+PASS /preview/ expected green got green
+FAIL /previewish expected blue got green
+STOP Review this step in README.md and try again.
+
+solution exit 0
 Unix sockets unavailable. Using temporary loopback TCP.
 PASS / expected blue got blue
 PASS /preview/job expected green got green
@@ -30,65 +42,50 @@ PASS /previewish expected blue got blue
 PASS /jobs expected blue got blue
 PASS Lab 01
 
-01-routing wrong exit 1
-Unix sockets unavailable. Using temporary loopback TCP.
-PASS / expected blue got blue
-PASS /preview/job expected green got green
-PASS /preview/ expected green got green
-FAIL /previewish expected blue got green
-STOP Review this step in README.md and try again.
-
-02-balance starter exit 1
+02-balance
+starter exit 1
 Unix sockets unavailable. Using temporary loopback TCP.
 Requests ['blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue']
 FAIL counts expected [4, 4] got [8, 0]
 STOP Review this step in README.md and try again.
 
-02-balance solution exit 0
+wrong exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+Requests ['blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+FAIL counts expected [4, 4] got [8, 0]
+STOP Review this step in README.md and try again.
+
+solution exit 0
 Unix sockets unavailable. Using temporary loopback TCP.
 Requests ['blue', 'green', 'blue', 'green', 'blue', 'green', 'blue', 'green']
 PASS counts expected [4, 4] got [4, 4]
 PASS alternating expected True got True
 PASS Lab 02
 
-02-balance wrong exit 1
-Unix sockets unavailable. Using temporary loopback TCP.
-Requests ['blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue']
-FAIL counts expected [4, 4] got [8, 0]
-STOP Review this step in README.md and try again.
-
-03-health starter exit 1
+03-health
+starter exit 1
 Unix sockets unavailable. Using temporary loopback TCP.
 PASS healthy expected ['blue', 'green'] got ['blue', 'green']
 FAIL GET /ready returns 503 expected DOWN got UP
 STOP Review this step in README.md and try again.
 
-03-health solution exit 0
-[WARNING]  (100) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
-[WARNING]  (100) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
-[WARNING]  (100) : Server api/green is DOWN, reason: Layer7 wrong status, code: 302, info: "Found", check duration: 2ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
-----------------------------------------
-Exception occurred during processing of request from ('127.0.0.1', 58070)
-Traceback (most recent call last):
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 318, in _handle_request_noblock
-    self.process_request(request, client_address)
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 349, in process_request
-    self.finish_request(request, client_address)
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 362, in finish_request
-    self.RequestHandlerClass(request, client_address, self)
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 766, in __init__
-    self.handle()
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 440, in handle
-    self.handle_one_request()
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 428, in handle_one_request
-    method()
-  File "/workspace/scratch/3544a4735e29/.t-labs/haproxy/labs/_shared/run.py", line 18, in do_GET
-    self.wfile.write(color.encode())
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 845, in write
-    self._sock.sendall(b)
-ConnectionResetError: [Errno 104] Connection reset by peer
-----------------------------------------
-[WARNING]  (100) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+wrong exit 1
+[WARNING]  (305) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (305) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS healthy expected ['blue', 'green'] got ['blue', 'green']
+PASS GET /ready returns 503 expected DOWN got DOWN
+PASS traffic expected ['blue'] got ['blue']
+PASS GET /ready returns 200 expected UP got UP
+PASS traffic expected ['blue', 'green'] got ['blue', 'green']
+FAIL GET /ready returns 302 expected DOWN got UP
+STOP Review this step in README.md and try again.
+
+solution exit 0
+[WARNING]  (559) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (559) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (559) : Server api/green is DOWN, reason: Layer7 wrong status, code: 302, info: "Found", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (559) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
 Unix sockets unavailable. Using temporary loopback TCP.
 PASS healthy expected ['blue', 'green'] got ['blue', 'green']
 PASS GET /ready returns 503 expected DOWN got DOWN
@@ -101,26 +98,22 @@ PASS GET /ready returns 200 expected UP got UP
 PASS traffic expected ['blue', 'green'] got ['blue', 'green']
 PASS Lab 03
 
-03-health wrong exit 1
-[WARNING]  (109) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
-[WARNING]  (109) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
-Unix sockets unavailable. Using temporary loopback TCP.
-PASS healthy expected ['blue', 'green'] got ['blue', 'green']
-PASS GET /ready returns 503 expected DOWN got DOWN
-PASS traffic expected ['blue'] got ['blue']
-PASS GET /ready returns 200 expected UP got UP
-PASS traffic expected ['blue', 'green'] got ['blue', 'green']
-FAIL GET /ready returns 302 expected DOWN got UP
-STOP Review this step in README.md and try again.
-
-04-switch starter exit 1
+04-switch
+starter exit 1
 Unix sockets unavailable. Using temporary loopback TCP.
 PASS initial expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
 promote.txt {'blue': ('UP', '100'), 'green': ('UP 1/2', '0')}
 FAIL weights blue/green expected ['0', '100'] got ['100', '0']
 STOP Review this step in README.md and try again.
 
-04-switch solution exit 0
+wrong exit 1
+[ALERT]    (174) : backend 'api' has no server available!
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS initial expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+PASS set weight api/blue 0 expected  got 
+STOP FAIL expected an active server after every step, got {'blue': ('UP', '0'), 'green': ('UP 1/2', '0')}
+
+solution exit 0
 Unix sockets unavailable. Using temporary loopback TCP.
 PASS initial expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
 PASS set weight api/green 100 expected  got 
@@ -135,10 +128,214 @@ PASS weights blue/green expected ['100', '0'] got ['100', '0']
 PASS new requests expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
 PASS Lab 04
 
-04-switch wrong exit 1
-[ALERT]    (136) : backend 'api' has no server available!
+05-observe
+starter exit 1
 Unix sockets unavailable. Using temporary loopback TCP.
-PASS initial expected ['blue', 'blue', 'blue', 'blue', 'blue', 'blue'] got ['blue', 'blue', 'blue', 'blue', 'blue', 'blue']
-PASS set weight api/blue 0 expected  got 
-STOP FAIL expected an active server after every step, got {'blue': ('UP', '0'), 'green': ('UP 1/2', '0')}
+FAIL after completed request expected ('3.0.11-1+deb13u5', {'blue': ('UP', 100, 0), 'green': ('UP 1/2', 0, 0)}) got ('', {})
+STOP Review this step in README.md and try again.
 
+wrong exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+FAIL after completed request expected ('3.0.11-1+deb13u5', {'blue': ('UP', 100, 0), 'green': ('UP 1/2', 0, 0)}) got ('3.0.11-1+deb13u5', {'blue': ('UP', 100, 1), 'green': ('UP 1/2', 0, 0)})
+STOP Review this step in README.md and try again.
+
+solution exit 0
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS after completed request expected ('3.0.11-1+deb13u5', {'blue': ('UP', 100, 0), 'green': ('UP 1/2', 0, 0)}) got ('3.0.11-1+deb13u5', {'blue': ('UP', 100, 0), 'green': ('UP 1/2', 0, 0)})
+PASS blue still connected expected ('3.0.11-1+deb13u5', {'blue': ('UP', 0, 1), 'green': ('UP 1/2', 100, 0)}) got ('3.0.11-1+deb13u5', {'blue': ('UP', 0, 1), 'green': ('UP 1/2', 100, 0)})
+PASS in-flight request expected blue got blue
+PASS drained expected ('3.0.11-1+deb13u5', {'blue': ('UP', 0, 0), 'green': ('UP 1/2', 100, 0)}) got ('3.0.11-1+deb13u5', {'blue': ('UP', 0, 0), 'green': ('UP 1/2', 100, 0)})
+PASS Lab 05
+
+06-drain
+starter exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS command count expected 3 got 3
+FAIL blue state expected DRAIN got UP
+PASS in-flight request expected blue got blue
+STOP Review this step in README.md and try again.
+
+wrong exit 1
+[WARNING]  (343) : Server api/blue enters drain state. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (343) : Server api/blue is UP (leaving forced drain).
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS command count expected 3 got 3
+PASS blue state expected DRAIN got DRAIN
+PASS new traffic expected ['green', 'green', 'green'] got ['green', 'green', 'green']
+PASS original still open expected True got True
+PASS in-flight request expected blue got blue
+PASS safe to maintain expected 0 got 0
+FAIL blue state expected MAINT got UP
+STOP Review this step in README.md and try again.
+
+solution exit 0
+[WARNING]  (575) : Server api/blue enters drain state. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (575) : Server api/blue is going DOWN for maintenance. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (575) : Server api/blue is UP/READY (leaving forced maintenance).
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS command count expected 3 got 3
+PASS blue state expected DRAIN got DRAIN
+PASS new traffic expected ['green', 'green', 'green'] got ['green', 'green', 'green']
+PASS original still open expected True got True
+PASS in-flight request expected blue got blue
+PASS safe to maintain expected 0 got 0
+PASS blue state expected MAINT got MAINT
+PASS maintenance expected green got green
+PASS blue state expected UP got UP
+PASS return to rotation expected ['blue', 'green'] got ['blue', 'green']
+PASS Lab 06
+
+07-tls
+starter exit 1
+FAIL TERM expected ('edge', 'plain') got HTTPS probe failed: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)
+FAIL PASS expected ('origin', 'TLS') got HTTPS probe failed: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)
+FAIL RE expected ('edge', 'TLS') got HTTPS probe failed: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)
+FAIL explicit origin trust and hostname expected True got False
+
+wrong exit 1
+PASS TERM expected ('edge', 'plain') got ('edge', 'plain')
+PASS PASS expected ('origin', 'TLS') got ('origin', 'TLS')
+PASS RE expected ('edge', 'TLS') got ('edge', 'TLS')
+FAIL explicit origin trust and hostname expected True got False
+
+solution exit 0
+PASS TERM expected ('edge', 'plain') got ('edge', 'plain')
+PASS PASS expected ('origin', 'TLS') got ('origin', 'TLS')
+PASS RE expected ('edge', 'TLS') got ('edge', 'TLS')
+PASS explicit origin trust and hostname expected True got True
+PASS Lab 07
+
+08-lifecycle
+starter exit 1
+[WARNING]  (359) : Proxy web stopped (cumulated conns: FE: 8, BE: 0).
+[WARNING]  (359) : Proxy api stopped (cumulated conns: FE: 0, BE: 8).
+PASS cold start expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+PASS runtime switch expected green x4 got ['green', 'green', 'green', 'green']
+FAIL graceful reload with snapshot expected green x4 got ['blue', 'blue', 'blue', 'blue']
+FAIL restart with snapshot expected green x4 got ['blue', 'blue', 'blue', 'blue']
+PASS restart without snapshot expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+STOP Check both snapshot directives and their scopes.
+
+wrong exit 1
+[NOTICE]   (383) : config : config: Can't open global server state file '/tmp/tmpygslg6xo/servers.state': No such file or directory
+[WARNING]  (383) : Proxy web stopped (cumulated conns: FE: 8, BE: 0).
+[WARNING]  (383) : Proxy api stopped (cumulated conns: FE: 0, BE: 8).
+[NOTICE]   (398) : config : config: Can't open global server state file '/tmp/tmpygslg6xo/servers.state': No such file or directory
+PASS cold start expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+PASS runtime switch expected green x4 got ['green', 'green', 'green', 'green']
+FAIL graceful reload with snapshot expected green x4 got ['blue', 'blue', 'blue', 'blue']
+FAIL restart with snapshot expected green x4 got ['blue', 'blue', 'blue', 'blue']
+PASS restart without snapshot expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+STOP Check both snapshot directives and their scopes.
+
+solution exit 0
+[NOTICE]   (407) : config : config: Can't open global server state file '/tmp/tmpjwsalobn/servers.state': No such file or directory
+[WARNING]  (407) : Proxy web stopped (cumulated conns: FE: 8, BE: 0).
+[WARNING]  (407) : Proxy api stopped (cumulated conns: FE: 0, BE: 8).
+[NOTICE]   (423) : config : config: Can't open global server state file '/tmp/tmpjwsalobn/servers.state': No such file or directory
+PASS cold start expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+PASS runtime switch expected green x4 got ['green', 'green', 'green', 'green']
+PASS graceful reload with snapshot expected green x4 got ['green', 'green', 'green', 'green']
+PASS restart with snapshot expected green x4 got ['green', 'green', 'green', 'green']
+PASS restart without snapshot expected blue x4 got ['blue', 'blue', 'blue', 'blue']
+PASS Lab 08
+
+09-deploy
+starter exit 1
+[WARNING]  (434) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (434) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 1ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS candidate expected green got green
+abort ['ready']
+PASS outcome expected abort got abort
+PASS readiness checked expected True got True
+PASS smoke attempted expected False got False
+PASS drain attempted expected False got False
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 100, 'green': 0} got {'blue': 100, 'green': 0}
+PASS traffic expected ['blue', 'blue', 'blue'] got ['blue', 'blue', 'blue']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+rollback ['ready']
+FAIL outcome expected rollback got abort
+PASS in-flight request expected blue got blue
+STOP Review this step in README.md and try again.
+
+wrong exit 1
+[WARNING]  (468) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (468) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS candidate expected green got green
+abort ['ready']
+PASS outcome expected abort got abort
+PASS readiness checked expected True got True
+PASS smoke attempted expected False got False
+PASS drain attempted expected False got False
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 100, 'green': 0} got {'blue': 100, 'green': 0}
+PASS traffic expected ['blue', 'blue', 'blue'] got ['blue', 'blue', 'blue']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+PASS green-only smoke test expected [0, 100] got [0, 100]
+rollback ['ready', ('green', 100), ('blue', 0), 'smoke', ('blue', 100), ('green', 0)]
+PASS outcome expected rollback got rollback
+PASS readiness checked expected True got True
+PASS smoke attempted expected True got True
+PASS drain attempted expected False got False
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 100, 'green': 0} got {'blue': 100, 'green': 0}
+PASS traffic expected ['blue', 'blue', 'blue'] got ['blue', 'blue', 'blue']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+PASS green-only smoke test expected [0, 100] got [0, 100]
+PASS in-flight request expected blue got blue
+STOP Unsafe stop. Check weight and open sessions first.
+
+solution exit 0
+[WARNING]  (510) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (510) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS candidate expected green got green
+abort ['ready']
+PASS outcome expected abort got abort
+PASS readiness checked expected True got True
+PASS smoke attempted expected False got False
+PASS drain attempted expected False got False
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 100, 'green': 0} got {'blue': 100, 'green': 0}
+PASS traffic expected ['blue', 'blue', 'blue'] got ['blue', 'blue', 'blue']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+PASS green-only smoke test expected [0, 100] got [0, 100]
+rollback ['ready', ('green', 100), ('blue', 0), 'smoke', ('blue', 100), ('green', 0)]
+PASS outcome expected rollback got rollback
+PASS readiness checked expected True got True
+PASS smoke attempted expected True got True
+PASS drain attempted expected False got False
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 100, 'green': 0} got {'blue': 100, 'green': 0}
+PASS traffic expected ['blue', 'blue', 'blue'] got ['blue', 'blue', 'blue']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+PASS green-only smoke test expected [0, 100] got [0, 100]
+timeout ['ready', ('green', 100), ('blue', 0), 'smoke', 'wait']
+PASS outcome expected timeout got timeout
+PASS readiness checked expected True got True
+PASS smoke attempted expected True got True
+PASS drain attempted expected True got True
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 0, 'green': 100} got {'blue': 0, 'green': 100}
+PASS traffic expected ['green', 'green', 'green'] got ['green', 'green', 'green']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+PASS green-only smoke test expected [0, 100] got [0, 100]
+success ['ready', ('green', 100), ('blue', 0), 'smoke', 'wait', 'stop']
+PASS outcome expected success got success
+PASS readiness checked expected True got True
+PASS smoke attempted expected True got True
+PASS drain attempted expected True got True
+PASS stop count expected 1 got 1
+PASS final weights expected {'blue': 0, 'green': 100} got {'blue': 0, 'green': 100}
+PASS traffic expected ['green', 'green', 'green'] got ['green', 'green', 'green']
+PASS in-flight request expected blue got blue
+PASS Lab 09

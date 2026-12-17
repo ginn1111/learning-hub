@@ -1,0 +1,18 @@
+starter exit 1
+FAIL TERM expected ('edge', 'plain') got HTTPS probe failed: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)
+FAIL PASS expected ('origin', 'TLS') got HTTPS probe failed: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)
+FAIL RE expected ('edge', 'TLS') got HTTPS probe failed: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)
+FAIL explicit origin trust and hostname expected True got False
+
+wrong exit 1
+PASS TERM expected ('edge', 'plain') got ('edge', 'plain')
+PASS PASS expected ('origin', 'TLS') got ('origin', 'TLS')
+PASS RE expected ('edge', 'TLS') got ('edge', 'TLS')
+FAIL explicit origin trust and hostname expected True got False
+
+solution exit 0
+PASS TERM expected ('edge', 'plain') got ('edge', 'plain')
+PASS PASS expected ('origin', 'TLS') got ('origin', 'TLS')
+PASS RE expected ('edge', 'TLS') got ('edge', 'TLS')
+PASS explicit origin trust and hostname expected True got True
+PASS Lab 07

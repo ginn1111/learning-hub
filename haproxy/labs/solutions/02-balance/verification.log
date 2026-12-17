@@ -1,0 +1,18 @@
+starter exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+Requests ['blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+FAIL counts expected [4, 4] got [8, 0]
+STOP Review this step in README.md and try again.
+
+wrong exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+Requests ['blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'blue']
+FAIL counts expected [4, 4] got [8, 0]
+STOP Review this step in README.md and try again.
+
+solution exit 0
+Unix sockets unavailable. Using temporary loopback TCP.
+Requests ['blue', 'green', 'blue', 'green', 'blue', 'green', 'blue', 'green']
+PASS counts expected [4, 4] got [4, 4]
+PASS alternating expected True got True
+PASS Lab 02

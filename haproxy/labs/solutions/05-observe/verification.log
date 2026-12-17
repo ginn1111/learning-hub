@@ -1,0 +1,17 @@
+starter exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+FAIL after completed request expected ('3.0.11-1+deb13u5', {'blue': ('UP', 100, 0), 'green': ('UP 1/2', 0, 0)}) got ('', {})
+STOP Review this step in README.md and try again.
+
+wrong exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+FAIL after completed request expected ('3.0.11-1+deb13u5', {'blue': ('UP', 100, 0), 'green': ('UP 1/2', 0, 0)}) got ('3.0.11-1+deb13u5', {'blue': ('UP', 100, 1), 'green': ('UP 1/2', 0, 0)})
+STOP Review this step in README.md and try again.
+
+solution exit 0
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS after completed request expected ('3.0.11-1+deb13u5', {'blue': ('UP', 100, 0), 'green': ('UP 1/2', 0, 0)}) got ('3.0.11-1+deb13u5', {'blue': ('UP', 100, 0), 'green': ('UP 1/2', 0, 0)})
+PASS blue still connected expected ('3.0.11-1+deb13u5', {'blue': ('UP', 0, 1), 'green': ('UP 1/2', 100, 0)}) got ('3.0.11-1+deb13u5', {'blue': ('UP', 0, 1), 'green': ('UP 1/2', 100, 0)})
+PASS in-flight request expected blue got blue
+PASS drained expected ('3.0.11-1+deb13u5', {'blue': ('UP', 0, 0), 'green': ('UP 1/2', 100, 0)}) got ('3.0.11-1+deb13u5', {'blue': ('UP', 0, 0), 'green': ('UP 1/2', 100, 0)})
+PASS Lab 05

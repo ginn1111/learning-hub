@@ -1,0 +1,22 @@
+starter exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS / expected blue got blue
+FAIL /preview/job expected green got blue
+STOP Review this step in README.md and try again.
+
+wrong exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS / expected blue got blue
+PASS /preview/job expected green got green
+PASS /preview/ expected green got green
+FAIL /previewish expected blue got green
+STOP Review this step in README.md and try again.
+
+solution exit 0
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS / expected blue got blue
+PASS /preview/job expected green got green
+PASS /preview/ expected green got green
+PASS /previewish expected blue got blue
+PASS /jobs expected blue got blue
+PASS Lab 01

@@ -1,0 +1,36 @@
+starter exit 1
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS command count expected 3 got 3
+FAIL blue state expected DRAIN got UP
+PASS in-flight request expected blue got blue
+STOP Review this step in README.md and try again.
+
+wrong exit 1
+[WARNING]  (343) : Server api/blue enters drain state. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (343) : Server api/blue is UP (leaving forced drain).
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS command count expected 3 got 3
+PASS blue state expected DRAIN got DRAIN
+PASS new traffic expected ['green', 'green', 'green'] got ['green', 'green', 'green']
+PASS original still open expected True got True
+PASS in-flight request expected blue got blue
+PASS safe to maintain expected 0 got 0
+FAIL blue state expected MAINT got UP
+STOP Review this step in README.md and try again.
+
+solution exit 0
+[WARNING]  (575) : Server api/blue enters drain state. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (575) : Server api/blue is going DOWN for maintenance. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (575) : Server api/blue is UP/READY (leaving forced maintenance).
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS command count expected 3 got 3
+PASS blue state expected DRAIN got DRAIN
+PASS new traffic expected ['green', 'green', 'green'] got ['green', 'green', 'green']
+PASS original still open expected True got True
+PASS in-flight request expected blue got blue
+PASS safe to maintain expected 0 got 0
+PASS blue state expected MAINT got MAINT
+PASS maintenance expected green got green
+PASS blue state expected UP got UP
+PASS return to rotation expected ['blue', 'green'] got ['blue', 'green']
+PASS Lab 06

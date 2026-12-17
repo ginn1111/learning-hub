@@ -1,0 +1,98 @@
+starter exit 1
+[WARNING]  (434) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (434) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 1ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS candidate expected green got green
+abort ['ready']
+PASS outcome expected abort got abort
+PASS readiness checked expected True got True
+PASS smoke attempted expected False got False
+PASS drain attempted expected False got False
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 100, 'green': 0} got {'blue': 100, 'green': 0}
+PASS traffic expected ['blue', 'blue', 'blue'] got ['blue', 'blue', 'blue']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+rollback ['ready']
+FAIL outcome expected rollback got abort
+PASS in-flight request expected blue got blue
+STOP Review this step in README.md and try again.
+
+wrong exit 1
+[WARNING]  (468) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (468) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS candidate expected green got green
+abort ['ready']
+PASS outcome expected abort got abort
+PASS readiness checked expected True got True
+PASS smoke attempted expected False got False
+PASS drain attempted expected False got False
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 100, 'green': 0} got {'blue': 100, 'green': 0}
+PASS traffic expected ['blue', 'blue', 'blue'] got ['blue', 'blue', 'blue']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+PASS green-only smoke test expected [0, 100] got [0, 100]
+rollback ['ready', ('green', 100), ('blue', 0), 'smoke', ('blue', 100), ('green', 0)]
+PASS outcome expected rollback got rollback
+PASS readiness checked expected True got True
+PASS smoke attempted expected True got True
+PASS drain attempted expected False got False
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 100, 'green': 0} got {'blue': 100, 'green': 0}
+PASS traffic expected ['blue', 'blue', 'blue'] got ['blue', 'blue', 'blue']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+PASS green-only smoke test expected [0, 100] got [0, 100]
+PASS in-flight request expected blue got blue
+STOP Unsafe stop. Check weight and open sessions first.
+
+solution exit 0
+[WARNING]  (510) : Server api/green is DOWN, reason: Layer7 wrong status, code: 503, info: "Service Unavailable", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (510) : Server api/green is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+Unix sockets unavailable. Using temporary loopback TCP.
+PASS candidate expected green got green
+abort ['ready']
+PASS outcome expected abort got abort
+PASS readiness checked expected True got True
+PASS smoke attempted expected False got False
+PASS drain attempted expected False got False
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 100, 'green': 0} got {'blue': 100, 'green': 0}
+PASS traffic expected ['blue', 'blue', 'blue'] got ['blue', 'blue', 'blue']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+PASS green-only smoke test expected [0, 100] got [0, 100]
+rollback ['ready', ('green', 100), ('blue', 0), 'smoke', ('blue', 100), ('green', 0)]
+PASS outcome expected rollback got rollback
+PASS readiness checked expected True got True
+PASS smoke attempted expected True got True
+PASS drain attempted expected False got False
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 100, 'green': 0} got {'blue': 100, 'green': 0}
+PASS traffic expected ['blue', 'blue', 'blue'] got ['blue', 'blue', 'blue']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+PASS green-only smoke test expected [0, 100] got [0, 100]
+timeout ['ready', ('green', 100), ('blue', 0), 'smoke', 'wait']
+PASS outcome expected timeout got timeout
+PASS readiness checked expected True got True
+PASS smoke attempted expected True got True
+PASS drain attempted expected True got True
+PASS stop count expected 0 got 0
+PASS final weights expected {'blue': 0, 'green': 100} got {'blue': 0, 'green': 100}
+PASS traffic expected ['green', 'green', 'green'] got ['green', 'green', 'green']
+PASS in-flight request expected blue got blue
+PASS candidate expected green got green
+PASS green-only smoke test expected [0, 100] got [0, 100]
+success ['ready', ('green', 100), ('blue', 0), 'smoke', 'wait', 'stop']
+PASS outcome expected success got success
+PASS readiness checked expected True got True
+PASS smoke attempted expected True got True
+PASS drain attempted expected True got True
+PASS stop count expected 1 got 1
+PASS final weights expected {'blue': 0, 'green': 100} got {'blue': 0, 'green': 100}
+PASS traffic expected ['green', 'green', 'green'] got ['green', 'green', 'green']
+PASS in-flight request expected blue got blue
+PASS Lab 09
