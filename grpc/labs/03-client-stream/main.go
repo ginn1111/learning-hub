@@ -55,7 +55,7 @@ func (lab) Upload(s grpc.ClientStreamingServer[pb.Chunk, pb.UploadSummary]) erro
 			return err
 		}
 		out.Chunks++
-		// TODO: accumulate the byte length, not just the number of chunks.
+		out.TotalBytes += uint64(len(chunk.Data))
 		_ = chunk
 	}
 }
