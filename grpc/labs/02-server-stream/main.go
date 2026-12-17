@@ -32,11 +32,10 @@ func (lab) GetJob(ctx context.Context, req *pb.GetJobRequest) (*pb.Job, error) {
 }
 
 func (lab) WatchJob(req *pb.WatchJobRequest, s grpc.ServerStreamingServer[pb.Progress]) error {
-	// TODO: validate the request and send all five updates.
-	if false {
+	if req.Id == "" {
 		return status.Error(codes.InvalidArgument, "job ID is required")
 	}
-	for _, p := range []uint32{0} {
+	for _, p := range []uint32{0, 25, 50, 75, 100} {
 		if err := s.Send(&pb.Progress{Percent: p}); err != nil {
 			return err
 		}
