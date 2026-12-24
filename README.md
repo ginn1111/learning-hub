@@ -7,7 +7,7 @@ Hands-on courses you learn by doing. Each course is a series of short labs. You 
 | Course | What you learn | Labs | Time |
 |---|---|---|---|
 | [HAProxy: from one endpoint to a safe rollout](haproxy/README.md) | Routing, load balancing, health checks, blue/green switching, metrics, draining, TLS, reloads and automated rollouts | 10 (00–09) | About 2–2.5 hours |
-| [gRPC fundamentals: Go server, Python client](grpc/README.md) | Protobuf contracts, unary and streaming RPCs, status codes, deadlines and cancellation | 6 (00–05) | About 1.5 hours |
+| [gRPC fundamentals: Go server, Python client](grpc/README.md) | Protobuf contracts, unary and streaming RPCs, deadlines, metadata, interceptors, structured errors, TLS/mTLS and graceful shutdown | 11 (00–10) | About 3 hours |
 
 ## Quick start (HAProxy)
 
