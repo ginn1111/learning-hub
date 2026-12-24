@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:17.12
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_DB: oauth
+      POSTGRES_PASSWORD: ${LAB_DB_PASSWORD:?Set LAB_DB_PASSWORD in .env}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d oauth"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+  auth-server:
+    build:
+      context: .
+      args: {SERVICE: auth-server}
+    ports: ["127.0.0.1:8080:8080"]
+    environment: {LAB_CONTAINER: "1"}
+  resource-server:
+    build:
+      context: .
+      args: {SERVICE: resource-server}
+    ports: ["127.0.0.1:8081:8081"]
+    environment: {LAB_CONTAINER: "1"}
+  demo-client:
+    build:
+      context: .
+      args: {SERVICE: demo-client}
+    ports: ["127.0.0.1:8082:8082"]
+    environment: {LAB_CONTAINER: "1"}
+volumes:
+  data: {}

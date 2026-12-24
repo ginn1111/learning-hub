@@ -8,6 +8,7 @@ Hands-on courses you learn by doing. Each course is a series of short labs. You 
 |---|---|---|---|
 | [HAProxy: from one endpoint to a safe rollout](haproxy/README.md) | Routing, load balancing, health checks, blue/green switching, metrics, draining, TLS, reloads and automated rollouts | 10 (00–09) | About 2–2.5 hours |
 | [gRPC fundamentals: Go server, Python client](grpc/README.md) | Protobuf contracts, unary and streaming RPCs, status codes, deadlines and cancellation | 6 (00–05) | About 1.5 hours |
+| [OAuth in Go](oauth/README.md) | Authorization codes, PKCE, scopes, token rotation, revocation, client credentials and optional OIDC | 11 (00–10) | Self-paced |
 
 ## Quick start (HAProxy)
 
@@ -41,6 +42,17 @@ python3 check.py
 ```
 
 On Debian and Ubuntu, install `python3.12-venv` first. See [Lab 00](grpc/labs/00-setup/README.md).
+
+## Quick start (OAuth)
+
+With Go 1.24+ and Python 3.9+ installed, start from the repository root.
+
+```sh
+cd oauth
+python3 labs/00-setup/check.py
+```
+
+[Lab 00](oauth/labs/00-setup/README.md) builds three Go services and checks their HTTP baseline. Then start [Lab 01](oauth/labs/01-fundamentals/README.md). Docker and PostgreSQL are optional for the isolated exercises.
 
 ## Usage
 
@@ -177,4 +189,6 @@ The checkers start temporary services and real HAProxy processes on loopback, an
 
 The gRPC checkers build and start a plaintext Go server on a random loopback port and stop it when they finish. `make setup` needs internet once, to install the pinned Python packages, Go generators and modules.
 
-_Updated: 2026-12-17_
+Use synthetic data for the OAuth labs. Keep local database credentials in `oauth/.env` and out of Git. The [service assignments](oauth/INTEGRATION.md) start with a health-check scaffold.
+
+_Updated: 2026-12-25_

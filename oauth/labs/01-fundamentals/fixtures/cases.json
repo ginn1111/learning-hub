@@ -1,0 +1,44 @@
+[
+  {
+    "Name": "approve",
+    "Input": {
+      "Action": "approve"
+    },
+    "Want": "owner"
+  },
+  {
+    "Name": "request-documents",
+    "Input": {
+      "Action": "request-documents"
+    },
+    "Want": "client"
+  },
+  {
+    "Name": "issue",
+    "Input": {
+      "Action": "issue"
+    },
+    "Want": "authorization-server"
+  },
+  {
+    "Name": "validate",
+    "Input": {
+      "Action": "validate"
+    },
+    "Want": "resource-server"
+  },
+  {
+    "Name": "collect-password-at-client",
+    "Input": {
+      "Action": "collect-password-at-client"
+    },
+    "Want": "forbidden"
+  },
+  {
+    "Name": "unknown",
+    "Input": {
+      "Action": "unknown"
+    },
+    "Want": "forbidden"
+  }
+]

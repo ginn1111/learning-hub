@@ -1,0 +1,76 @@
+Reference (RACE=1, exit 0)
+=== RUN   TestAuthorize
+    task_test.go:35: method expected 405 "method", got 405 "method"
+    task_test.go:36: login expected 200 "login", got 200 "login"
+    task_test.go:37: consent expected 200 "consent", got 200 "consent"
+    task_test.go:38: deny expected 403 "denied", got 403 "denied"
+    task_test.go:39: unknown decision expected 403 "denied", got 403 "denied"
+    task_test.go:40: approved expected 200 "ready", got 200 "ready"
+    task_test.go:41: bad escaping expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:43: duplicate client_id expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:43: duplicate redirect_uri expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:43: duplicate response_type expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:43: duplicate scope expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: redirect_uri http://localhost:8082/callback/extra expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: redirect_uri http://localhost:9090/return expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: redirect_uri http://LOCALHOST:8082/callback expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: redirect_uri  expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: client_id unknown expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: response_type token expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: scope documents:write expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:54: second registered client expected 200 "ready", got 200 "ready"
+--- PASS: TestAuthorize (0.00s)
+PASS
+ok  	example.com/oauth-labs	1.016s
+
+Starter (RACE=1, exit 1)
+=== RUN   TestAuthorize
+    task_test.go:35: method expected 405 "method", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:36: login expected 200 "login", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:37: consent expected 200 "consent", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:38: deny expected 403 "denied", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:39: unknown decision expected 403 "denied", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:40: approved expected 200 "ready", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:41: bad escaping expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:43: duplicate redirect_uri expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:43: duplicate response_type expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:43: duplicate scope expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:43: duplicate client_id expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:49: redirect_uri http://localhost:8082/callback/extra expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:49: redirect_uri http://localhost:9090/return expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:49: redirect_uri http://LOCALHOST:8082/callback expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:49: redirect_uri  expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:49: client_id unknown expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:49: response_type token expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:49: scope documents:write expected 400 "invalid_request", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+    task_test.go:54: second registered client expected 200 "ready", no Location and Allow GET on 405, got 501 "starter" Location="" Allow=""
+--- FAIL: TestAuthorize (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.016s
+FAIL
+
+Wrong implementation (RACE=1, exit 1)
+=== RUN   TestAuthorize
+    task_test.go:35: method expected 405 "method", got 405 "method"
+    task_test.go:36: login expected 200 "login", got 200 "login"
+    task_test.go:37: consent expected 200 "consent", got 200 "consent"
+    task_test.go:38: deny expected 403 "denied", got 403 "denied"
+    task_test.go:39: unknown decision expected 403 "denied", got 403 "denied"
+    task_test.go:40: approved expected 200 "ready", got 200 "ready"
+    task_test.go:41: bad escaping expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:43: duplicate client_id expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:43: duplicate redirect_uri expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:43: duplicate response_type expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:43: duplicate scope expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: redirect_uri http://localhost:8082/callback/extra expected 400 "invalid_request", no Location and Allow GET on 405, got 200 "login" Location="" Allow=""
+    task_test.go:49: redirect_uri http://localhost:9090/return expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: redirect_uri http://LOCALHOST:8082/callback expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: redirect_uri  expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: client_id unknown expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: response_type token expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:49: scope documents:write expected 400 "invalid_request", got 400 "invalid_request"
+    task_test.go:54: second registered client expected 200 "ready", got 200 "ready"
+--- FAIL: TestAuthorize (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.012s
+FAIL

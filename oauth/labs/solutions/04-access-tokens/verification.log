@@ -1,0 +1,100 @@
+Reference (RACE=1, exit 0)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/valid
+    task_test.go:25: expected "d3ff9166580d671acc086fedfb9588a0cf273c5035ade55c6ef85f4376c66ba8" got "d3ff9166580d671acc086fedfb9588a0cf273c5035ade55c6ef85f4376c66ba8"
+=== RUN   TestDecisions/second
+    task_test.go:25: expected "b5986e6e93db2e4a332890c5cc85dbb7abe7dceeded8dd9dc5d1b77a2f234c9e" got "b5986e6e93db2e4a332890c5cc85dbb7abe7dceeded8dd9dc5d1b77a2f234c9e"
+=== RUN   TestDecisions/boundary
+    task_test.go:25: expected "deny" got "deny"
+=== RUN   TestDecisions/late
+    task_test.go:25: expected "deny" got "deny"
+=== RUN   TestDecisions/revoked
+    task_test.go:25: expected "deny" got "deny"
+=== RUN   TestDecisions/aud
+    task_test.go:25: expected "deny" got "deny"
+=== RUN   TestDecisions/grant
+    task_test.go:25: expected "deny" got "deny"
+=== RUN   TestDecisions/missing
+    task_test.go:25: expected "deny" got "deny"
+=== RUN   TestDecisions/owner
+    task_test.go:25: expected "deny" got "deny"
+--- PASS: TestDecisions (0.00s)
+    --- PASS: TestDecisions/valid (0.00s)
+    --- PASS: TestDecisions/second (0.00s)
+    --- PASS: TestDecisions/boundary (0.00s)
+    --- PASS: TestDecisions/late (0.00s)
+    --- PASS: TestDecisions/revoked (0.00s)
+    --- PASS: TestDecisions/aud (0.00s)
+    --- PASS: TestDecisions/grant (0.00s)
+    --- PASS: TestDecisions/missing (0.00s)
+    --- PASS: TestDecisions/owner (0.00s)
+PASS
+ok  	example.com/oauth-labs	1.061s
+
+Starter (RACE=1, exit 1)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/valid
+    task_test.go:25: expected "d3ff9166580d671acc086fedfb9588a0cf273c5035ade55c6ef85f4376c66ba8" got "starter"
+=== RUN   TestDecisions/second
+    task_test.go:25: expected "b5986e6e93db2e4a332890c5cc85dbb7abe7dceeded8dd9dc5d1b77a2f234c9e" got "starter"
+=== RUN   TestDecisions/boundary
+    task_test.go:25: expected "deny" got "starter"
+=== RUN   TestDecisions/late
+    task_test.go:25: expected "deny" got "starter"
+=== RUN   TestDecisions/revoked
+    task_test.go:25: expected "deny" got "starter"
+=== RUN   TestDecisions/aud
+    task_test.go:25: expected "deny" got "starter"
+=== RUN   TestDecisions/grant
+    task_test.go:25: expected "deny" got "starter"
+=== RUN   TestDecisions/missing
+    task_test.go:25: expected "deny" got "starter"
+=== RUN   TestDecisions/owner
+    task_test.go:25: expected "deny" got "starter"
+--- FAIL: TestDecisions (0.00s)
+    --- FAIL: TestDecisions/valid (0.00s)
+    --- FAIL: TestDecisions/second (0.00s)
+    --- FAIL: TestDecisions/boundary (0.00s)
+    --- FAIL: TestDecisions/late (0.00s)
+    --- FAIL: TestDecisions/revoked (0.00s)
+    --- FAIL: TestDecisions/aud (0.00s)
+    --- FAIL: TestDecisions/grant (0.00s)
+    --- FAIL: TestDecisions/missing (0.00s)
+    --- FAIL: TestDecisions/owner (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.018s
+FAIL
+
+Wrong implementation (RACE=1, exit 1)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/valid
+    task_test.go:25: expected "d3ff9166580d671acc086fedfb9588a0cf273c5035ade55c6ef85f4376c66ba8" got "d3ff9166580d671acc086fedfb9588a0cf273c5035ade55c6ef85f4376c66ba8"
+=== RUN   TestDecisions/second
+    task_test.go:25: expected "b5986e6e93db2e4a332890c5cc85dbb7abe7dceeded8dd9dc5d1b77a2f234c9e" got "b5986e6e93db2e4a332890c5cc85dbb7abe7dceeded8dd9dc5d1b77a2f234c9e"
+=== RUN   TestDecisions/boundary
+    task_test.go:25: expected "deny" got "d3ff9166580d671acc086fedfb9588a0cf273c5035ade55c6ef85f4376c66ba8"
+=== RUN   TestDecisions/late
+    task_test.go:25: expected "deny" got "deny"
+=== RUN   TestDecisions/revoked
+    task_test.go:25: expected "deny" got "deny"
+=== RUN   TestDecisions/aud
+    task_test.go:25: expected "deny" got "deny"
+=== RUN   TestDecisions/grant
+    task_test.go:25: expected "deny" got "deny"
+=== RUN   TestDecisions/missing
+    task_test.go:25: expected "deny" got "deny"
+=== RUN   TestDecisions/owner
+    task_test.go:25: expected "deny" got "deny"
+--- FAIL: TestDecisions (0.00s)
+    --- PASS: TestDecisions/valid (0.00s)
+    --- PASS: TestDecisions/second (0.00s)
+    --- FAIL: TestDecisions/boundary (0.00s)
+    --- PASS: TestDecisions/late (0.00s)
+    --- PASS: TestDecisions/revoked (0.00s)
+    --- PASS: TestDecisions/aud (0.00s)
+    --- PASS: TestDecisions/grant (0.00s)
+    --- PASS: TestDecisions/missing (0.00s)
+    --- PASS: TestDecisions/owner (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.012s
+FAIL

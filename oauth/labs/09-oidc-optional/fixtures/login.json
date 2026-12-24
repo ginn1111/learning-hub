@@ -1,0 +1,4 @@
+{
+  "login": {"Issuer":"https://accounts.example","ClientID":"demo","Nonce":"tx-a","Now":1800000000},
+  "claims": {"Iss":"https://accounts.example","Sub":"u42","Nonce":"tx-a","Aud":["demo"],"Iat":1799999999,"Exp":1800000300}
+}

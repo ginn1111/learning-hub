@@ -1,0 +1,111 @@
+[
+  {
+    "Name": "indexer",
+    "Input": {
+      "Authenticated": true,
+      "Client": "indexer",
+      "Confidential": true,
+      "Enabled": true,
+      "Scope": "documents:read",
+      "Grant": "client_credentials"
+    },
+    "Want": "service:indexer"
+  },
+  {
+    "Name": "no impersonation",
+    "Input": {
+      "Authenticated": true,
+      "Client": "sync",
+      "Confidential": true,
+      "Enabled": true,
+      "Scope": "documents:read",
+      "Grant": "client_credentials",
+      "User": "alice"
+    },
+    "Want": "service:sync"
+  },
+  {
+    "Name": "public",
+    "Input": {
+      "Authenticated": true,
+      "Client": "indexer",
+      "Confidential": false,
+      "Enabled": true,
+      "Scope": "documents:read",
+      "Grant": "client_credentials"
+    },
+    "Want": "unauthorized_client"
+  },
+  {
+    "Name": "disabled",
+    "Input": {
+      "Authenticated": true,
+      "Client": "indexer",
+      "Confidential": true,
+      "Enabled": false,
+      "Scope": "documents:read",
+      "Grant": "client_credentials"
+    },
+    "Want": "unauthorized_client"
+  },
+  {
+    "Name": "empty",
+    "Input": {
+      "Authenticated": true,
+      "Client": "",
+      "Confidential": true,
+      "Enabled": true,
+      "Scope": "documents:read",
+      "Grant": "client_credentials"
+    },
+    "Want": "invalid_client"
+  },
+  {
+    "Name": "bad authentication",
+    "Input": {
+      "Authenticated": false,
+      "Client": "indexer",
+      "Confidential": true,
+      "Enabled": false,
+      "Scope": "documents:read",
+      "Grant": "client_credentials"
+    },
+    "Want": "invalid_client"
+  },
+  {
+    "Name": "wrong grant",
+    "Input": {
+      "Authenticated": true,
+      "Client": "indexer",
+      "Confidential": true,
+      "Enabled": true,
+      "Scope": "documents:read",
+      "Grant": "password"
+    },
+    "Want": "unsupported_grant_type"
+  },
+  {
+    "Name": "too broad",
+    "Input": {
+      "Authenticated": true,
+      "Client": "indexer",
+      "Confidential": true,
+      "Enabled": true,
+      "Scope": "documents:read documents:write",
+      "Grant": "client_credentials"
+    },
+    "Want": "invalid_scope"
+  },
+  {
+    "Name": "missing scope",
+    "Input": {
+      "Authenticated": true,
+      "Client": "indexer",
+      "Confidential": true,
+      "Enabled": true,
+      "Scope": "",
+      "Grant": "client_credentials"
+    },
+    "Want": "invalid_scope"
+  }
+]

@@ -1,0 +1,79 @@
+Reference (RACE=1, exit 0)
+=== RUN   TestLifecycle
+    task_test.go:53: POST /introspect expected 401  got 401 
+    task_test.go:54: POST /introspect expected 401  got 401 
+    task_test.go:55: POST /revoke expected 401  got 401 
+    task_test.go:56: POST /revoke expected 401  got 401 
+    task_test.go:57: GET /revoke?token=valid expected 405  got 405 
+    task_test.go:58: POST /revoke?token=valid expected 400  got 400 
+    task_test.go:59: POST /revoke expected 400  got 400 
+    task_test.go:60: POST /introspect expected 400  got 400 
+    task_test.go:61: POST /introspect expected 200 {"active":true} got 200 {"active":true}
+    task_test.go:63: POST /introspect expected 200 {"active":false} got 200 {"active":false}
+    task_test.go:63: POST /introspect expected 200 {"active":false} got 200 {"active":false}
+    task_test.go:63: POST /introspect expected 200 {"active":false} got 200 {"active":false}
+    task_test.go:66: POST /revoke expected 200  got 200 
+    task_test.go:66: POST /revoke expected 200  got 200 
+    task_test.go:66: POST /revoke expected 200  got 200 
+    task_test.go:66: POST /revoke expected 200  got 200 
+    task_test.go:68: POST /introspect expected 200 {"active":false} got 200 {"active":false}
+    task_test.go:69: POST /introspect expected 200 {"active":true} got 200 {"active":true}
+--- PASS: TestLifecycle (0.00s)
+PASS
+ok  	example.com/oauth-labs	1.015s
+
+Starter (RACE=1, exit 1)
+=== RUN   TestLifecycle
+    task_test.go:53: POST /introspect  token=valid expected 401  got 501 
+    task_test.go:54: POST /introspect demo token=valid expected 401  got 501 
+    task_test.go:55: POST /revoke docs token=valid expected 401  got 501 
+    task_test.go:56: POST /revoke  token=valid expected 401  got 501 
+    task_test.go:57: GET /revoke?token=valid demo  expected 405  got 501 
+    task_test.go:58: POST /revoke?token=valid demo  expected 400  got 501 
+    task_test.go:59: POST /revoke demo token=valid&token=expired expected 400  got 501 
+    task_test.go:60: POST /introspect docs token= expected 400  got 501 
+    task_test.go:61: POST /introspect docs token=valid expected 200 {"active":true} got 501 
+    task_test.go:61: expected JSON, got 
+    task_test.go:63: POST /introspect docs token=expired expected 200 {"active":false} got 501 
+    task_test.go:63: expected JSON, got 
+    task_test.go:63: POST /introspect docs token=missing expected 200 {"active":false} got 501 
+    task_test.go:63: expected JSON, got 
+    task_test.go:63: POST /introspect docs token=hidden expected 200 {"active":false} got 501 
+    task_test.go:63: expected JSON, got 
+    task_test.go:66: POST /revoke demo token=foreign expected 200  got 501 
+    task_test.go:66: POST /revoke demo token=missing expected 200  got 501 
+    task_test.go:66: POST /revoke demo token=valid expected 200  got 501 
+    task_test.go:66: POST /revoke demo token=valid expected 200  got 501 
+    task_test.go:68: POST /introspect docs token=valid expected 200 {"active":false} got 501 
+    task_test.go:68: expected JSON, got 
+    task_test.go:69: POST /introspect docs token=foreign expected 200 {"active":true} got 501 
+    task_test.go:69: expected JSON, got 
+--- FAIL: TestLifecycle (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.018s
+FAIL
+
+Wrong implementation (RACE=1, exit 1)
+=== RUN   TestLifecycle
+    task_test.go:53: POST /introspect expected 401  got 401 
+    task_test.go:54: POST /introspect expected 401  got 401 
+    task_test.go:55: POST /revoke expected 401  got 401 
+    task_test.go:56: POST /revoke expected 401  got 401 
+    task_test.go:57: GET /revoke?token=valid expected 405  got 405 
+    task_test.go:58: POST /revoke?token=valid expected 400  got 400 
+    task_test.go:59: POST /revoke expected 400  got 400 
+    task_test.go:60: POST /introspect expected 400  got 400 
+    task_test.go:61: POST /introspect expected 200 {"active":true} got 200 {"active":true}
+    task_test.go:63: POST /introspect expected 200 {"active":false} got 200 {"active":false}
+    task_test.go:63: POST /introspect expected 200 {"active":false} got 200 {"active":false}
+    task_test.go:63: POST /introspect expected 200 {"active":false} got 200 {"active":false}
+    task_test.go:66: POST /revoke expected 200  got 200 
+    task_test.go:66: POST /revoke expected 200  got 200 
+    task_test.go:66: POST /revoke expected 200  got 200 
+    task_test.go:66: POST /revoke expected 200  got 200 
+    task_test.go:68: POST /introspect docs token=valid expected 200 {"active":false} got 200 {"active":true}
+    task_test.go:69: POST /introspect expected 200 {"active":true} got 200 {"active":true}
+--- FAIL: TestLifecycle (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.011s
+FAIL
