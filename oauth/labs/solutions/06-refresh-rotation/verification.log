@@ -1,0 +1,70 @@
+Reference (RACE=1, exit 0)
+=== RUN   TestRotation
+    task_test.go:33: other client expected 0, got 0
+    task_test.go:34: unknown ID expected 0, got 0
+    task_test.go:35: first rotation expected 42, got 42
+    task_test.go:36: spent record expected true, got true
+    task_test.go:37: other client presents spent ID expected 0, got 0
+    task_test.go:38: second rotation expected 43, got 43
+    task_test.go:39: old ancestor expected 0, got 0
+    task_test.go:40: family revoked expected true, got true
+    task_test.go:41: descendant blocked expected 0, got 0
+    task_test.go:42: unrelated family expected 42, got 42
+    task_test.go:43: expiry boundary expected 0, got 0
+--- PASS: TestRotation (0.00s)
+=== RUN   TestConcurrentRotation
+    task_test.go:57: rejected request expected 0, got 0
+    task_test.go:58: accepted request expected 42, got 42
+    task_test.go:59: replay committed expected true, got true
+    task_test.go:60: winner cannot refresh again expected 0, got 0
+--- PASS: TestConcurrentRotation (0.00s)
+PASS
+ok  	example.com/oauth-labs	1.011s
+
+Starter (RACE=1, exit 1)
+=== RUN   TestRotation
+    task_test.go:33: other client expected 0, got 0
+    task_test.go:34: unknown ID expected 0, got 0
+    task_test.go:35: first rotation expected 42, got 0
+    task_test.go:36: spent record expected true, got false
+    task_test.go:37: other client presents spent ID expected 0, got 0
+    task_test.go:38: second rotation expected 43, got 0
+    task_test.go:39: old ancestor expected 0, got 0
+    task_test.go:40: family revoked expected true, got false
+    task_test.go:41: descendant blocked expected 0, got 0
+    task_test.go:42: unrelated family expected 42, got 0
+    task_test.go:43: expiry boundary expected 0, got 0
+--- FAIL: TestRotation (0.00s)
+=== RUN   TestConcurrentRotation
+    task_test.go:57: rejected request expected 0, got 0
+    task_test.go:58: accepted request expected 42, got 0
+    task_test.go:59: replay committed expected true, got false
+    task_test.go:60: winner cannot refresh again expected 0, got 0
+--- FAIL: TestConcurrentRotation (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.009s
+FAIL
+
+Wrong implementation (RACE=1, exit 1)
+=== RUN   TestRotation
+    task_test.go:33: other client expected 0, got 0
+    task_test.go:34: unknown ID expected 0, got 0
+    task_test.go:35: first rotation expected 42, got 42
+    task_test.go:36: spent record expected true, got true
+    task_test.go:37: other client presents spent ID expected 0, got 0
+    task_test.go:38: second rotation expected 43, got 43
+    task_test.go:39: old ancestor expected 0, got 0
+    task_test.go:40: family revoked expected true, got false
+    task_test.go:41: descendant blocked expected 0, got 44
+    task_test.go:42: unrelated family expected 42, got 42
+    task_test.go:43: expiry boundary expected 0, got 0
+--- FAIL: TestRotation (0.00s)
+=== RUN   TestConcurrentRotation
+    task_test.go:57: rejected request expected 0, got 0
+    task_test.go:58: accepted request expected 42, got 42
+    task_test.go:59: replay committed expected true, got false
+    task_test.go:60: winner cannot refresh again expected 0, got 43
+--- FAIL: TestConcurrentRotation (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.011s
+FAIL

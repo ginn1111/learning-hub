@@ -1,0 +1,136 @@
+Reference (RACE=1, exit 0)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/minimal
+    task_test.go:25: expected "/token 400" got "/token 400"
+=== RUN   TestDecisions/local
+    task_test.go:25: expected "/token 400" got "/token 400"
+=== RUN   TestDecisions/external
+    task_test.go:25: expected "block" got "block"
+=== RUN   TestDecisions/production
+    task_test.go:25: expected "block" got "block"
+=== RUN   TestDecisions/priority
+    task_test.go:25: expected "block" got "block"
+=== RUN   TestDecisions/quota
+    task_test.go:25: expected "throttle" got "throttle"
+=== RUN   TestDecisions/raw_url
+    task_test.go:25: expected "drop" got "drop"
+=== RUN   TestDecisions/unknown
+    task_test.go:25: expected "drop" got "drop"
+=== RUN   TestDecisions/bad_status
+    task_test.go:25: expected "drop" got "drop"
+=== RUN   TestDecisions//authorize
+    task_test.go:25: expected "/authorize 200" got "/authorize 200"
+=== RUN   TestDecisions//documents
+    task_test.go:25: expected "/documents 200" got "/documents 200"
+=== RUN   TestDecisions//revoke
+    task_test.go:25: expected "/revoke 200" got "/revoke 200"
+=== RUN   TestDecisions//introspect
+    task_test.go:25: expected "/introspect 200" got "/introspect 200"
+--- PASS: TestDecisions (0.00s)
+    --- PASS: TestDecisions/minimal (0.00s)
+    --- PASS: TestDecisions/local (0.00s)
+    --- PASS: TestDecisions/external (0.00s)
+    --- PASS: TestDecisions/production (0.00s)
+    --- PASS: TestDecisions/priority (0.00s)
+    --- PASS: TestDecisions/quota (0.00s)
+    --- PASS: TestDecisions/raw_url (0.00s)
+    --- PASS: TestDecisions/unknown (0.00s)
+    --- PASS: TestDecisions/bad_status (0.00s)
+    --- PASS: TestDecisions//authorize (0.00s)
+    --- PASS: TestDecisions//documents (0.00s)
+    --- PASS: TestDecisions//revoke (0.00s)
+    --- PASS: TestDecisions//introspect (0.00s)
+PASS
+ok  	example.com/oauth-labs	1.020s
+
+Starter (RACE=1, exit 1)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/minimal
+    task_test.go:25: expected "/token 400" got "starter"
+=== RUN   TestDecisions/local
+    task_test.go:25: expected "/token 400" got "starter"
+=== RUN   TestDecisions/external
+    task_test.go:25: expected "block" got "starter"
+=== RUN   TestDecisions/production
+    task_test.go:25: expected "block" got "starter"
+=== RUN   TestDecisions/priority
+    task_test.go:25: expected "block" got "starter"
+=== RUN   TestDecisions/quota
+    task_test.go:25: expected "throttle" got "starter"
+=== RUN   TestDecisions/raw_url
+    task_test.go:25: expected "drop" got "starter"
+=== RUN   TestDecisions/unknown
+    task_test.go:25: expected "drop" got "starter"
+=== RUN   TestDecisions/bad_status
+    task_test.go:25: expected "drop" got "starter"
+=== RUN   TestDecisions//authorize
+    task_test.go:25: expected "/authorize 200" got "starter"
+=== RUN   TestDecisions//documents
+    task_test.go:25: expected "/documents 200" got "starter"
+=== RUN   TestDecisions//revoke
+    task_test.go:25: expected "/revoke 200" got "starter"
+=== RUN   TestDecisions//introspect
+    task_test.go:25: expected "/introspect 200" got "starter"
+--- FAIL: TestDecisions (0.00s)
+    --- FAIL: TestDecisions/minimal (0.00s)
+    --- FAIL: TestDecisions/local (0.00s)
+    --- FAIL: TestDecisions/external (0.00s)
+    --- FAIL: TestDecisions/production (0.00s)
+    --- FAIL: TestDecisions/priority (0.00s)
+    --- FAIL: TestDecisions/quota (0.00s)
+    --- FAIL: TestDecisions/raw_url (0.00s)
+    --- FAIL: TestDecisions/unknown (0.00s)
+    --- FAIL: TestDecisions/bad_status (0.00s)
+    --- FAIL: TestDecisions//authorize (0.00s)
+    --- FAIL: TestDecisions//documents (0.00s)
+    --- FAIL: TestDecisions//revoke (0.00s)
+    --- FAIL: TestDecisions//introspect (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.013s
+FAIL
+
+Wrong implementation (RACE=1, exit 1)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/minimal
+    task_test.go:25: expected "/token 400" got "/token 400"
+=== RUN   TestDecisions/local
+    task_test.go:25: expected "/token 400" got "/token 400"
+=== RUN   TestDecisions/external
+    task_test.go:25: expected "block" got "/token 400"
+=== RUN   TestDecisions/production
+    task_test.go:25: expected "block" got "/token 400"
+=== RUN   TestDecisions/priority
+    task_test.go:25: expected "block" got "block"
+=== RUN   TestDecisions/quota
+    task_test.go:25: expected "throttle" got "throttle"
+=== RUN   TestDecisions/raw_url
+    task_test.go:25: expected "drop" got "drop"
+=== RUN   TestDecisions/unknown
+    task_test.go:25: expected "drop" got "drop"
+=== RUN   TestDecisions/bad_status
+    task_test.go:25: expected "drop" got "drop"
+=== RUN   TestDecisions//authorize
+    task_test.go:25: expected "/authorize 200" got "/authorize 200"
+=== RUN   TestDecisions//documents
+    task_test.go:25: expected "/documents 200" got "/documents 200"
+=== RUN   TestDecisions//revoke
+    task_test.go:25: expected "/revoke 200" got "/revoke 200"
+=== RUN   TestDecisions//introspect
+    task_test.go:25: expected "/introspect 200" got "/introspect 200"
+--- FAIL: TestDecisions (0.00s)
+    --- PASS: TestDecisions/minimal (0.00s)
+    --- PASS: TestDecisions/local (0.00s)
+    --- FAIL: TestDecisions/external (0.00s)
+    --- FAIL: TestDecisions/production (0.00s)
+    --- PASS: TestDecisions/priority (0.00s)
+    --- PASS: TestDecisions/quota (0.00s)
+    --- PASS: TestDecisions/raw_url (0.00s)
+    --- PASS: TestDecisions/unknown (0.00s)
+    --- PASS: TestDecisions/bad_status (0.00s)
+    --- PASS: TestDecisions//authorize (0.00s)
+    --- PASS: TestDecisions//documents (0.00s)
+    --- PASS: TestDecisions//revoke (0.00s)
+    --- PASS: TestDecisions//introspect (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.011s
+FAIL

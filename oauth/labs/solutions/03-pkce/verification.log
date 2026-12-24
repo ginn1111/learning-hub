@@ -1,0 +1,118 @@
+Reference (RACE=1, exit 0)
+=== RUN   TestState
+    task_test.go:19: match: expected true, got true
+    task_test.go:20: empty: expected false, got false
+    task_test.go:21: different: expected false, got false
+    task_test.go:22: missing: expected false, got false
+--- PASS: TestState (0.00s)
+=== RUN   TestChallenge
+    task_test.go:36: RFC 7636 Appendix B: expected E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM, got E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:40: 128 unreserved characters: expected ANCOjIGeodlzy35s3-QtjnTEZKVRcftIGhVl7TKysuU, got ANCOjIGeodlzy35s3-QtjnTEZKVRcftIGhVl7TKysuU
+--- PASS: TestChallenge (0.00s)
+=== RUN   TestBindings
+    task_test.go:65: code: expected false, got false
+    task_test.go:65: client: expected false, got false
+    task_test.go:65: redirect: expected false, got false
+    task_test.go:65: verifier: expected false, got false
+    task_test.go:65: method: expected false, got false
+    task_test.go:65: empty challenge: expected false, got false
+    task_test.go:65: empty client: expected false, got false
+    task_test.go:65: empty code: expected false, got false
+    task_test.go:65: empty redirect: expected false, got false
+    task_test.go:68: unknown code: expected false, got false
+    task_test.go:69: expired: expected false, got false
+    task_test.go:70: expiry boundary: expected false, got false
+    task_test.go:74: invalid first: expected false, got false
+    task_test.go:75: valid after invalid: expected true, got true
+    task_test.go:76: replay: expected false, got false
+--- PASS: TestBindings (0.00s)
+=== RUN   TestConcurrentExchange
+    task_test.go:95: concurrent winners: expected 1, got 1
+--- PASS: TestConcurrentExchange (0.00s)
+PASS
+ok  	example.com/oauth-labs	1.072s
+
+Starter (RACE=1, exit 1)
+=== RUN   TestState
+    task_test.go:19: match: expected true, got false
+    task_test.go:20: empty: expected false, got false
+    task_test.go:21: different: expected false, got false
+    task_test.go:22: missing: expected false, got false
+--- FAIL: TestState (0.00s)
+=== RUN   TestChallenge
+    task_test.go:36: RFC 7636 Appendix B: expected E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM, got 
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:40: 128 unreserved characters: expected ANCOjIGeodlzy35s3-QtjnTEZKVRcftIGhVl7TKysuU, got 
+--- FAIL: TestChallenge (0.00s)
+=== RUN   TestBindings
+    task_test.go:65: code: expected false, got false
+    task_test.go:65: client: expected false, got false
+    task_test.go:65: redirect: expected false, got false
+    task_test.go:65: verifier: expected false, got false
+    task_test.go:65: method: expected false, got false
+    task_test.go:65: empty challenge: expected false, got false
+    task_test.go:65: empty client: expected false, got false
+    task_test.go:65: empty code: expected false, got false
+    task_test.go:65: empty redirect: expected false, got false
+    task_test.go:68: unknown code: expected false, got false
+    task_test.go:69: expired: expected false, got false
+    task_test.go:70: expiry boundary: expected false, got false
+    task_test.go:74: invalid first: expected false, got false
+    task_test.go:75: valid after invalid: expected true, got false
+    task_test.go:76: replay: expected false, got false
+--- FAIL: TestBindings (0.00s)
+=== RUN   TestConcurrentExchange
+    task_test.go:95: concurrent winners: expected 1, got 0
+--- FAIL: TestConcurrentExchange (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.018s
+FAIL
+
+Wrong implementation (RACE=1, exit 1)
+=== RUN   TestState
+    task_test.go:19: match: expected true, got true
+    task_test.go:20: empty: expected false, got false
+    task_test.go:21: different: expected false, got false
+    task_test.go:22: missing: expected false, got false
+--- PASS: TestState (0.00s)
+=== RUN   TestChallenge
+    task_test.go:36: RFC 7636 Appendix B: expected E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM, got E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:38: invalid verifier returns empty: expected true, got true
+    task_test.go:40: 128 unreserved characters: expected ANCOjIGeodlzy35s3-QtjnTEZKVRcftIGhVl7TKysuU, got ANCOjIGeodlzy35s3-QtjnTEZKVRcftIGhVl7TKysuU
+--- PASS: TestChallenge (0.00s)
+=== RUN   TestBindings
+    task_test.go:65: code: expected false, got false
+    task_test.go:65: client: expected false, got false
+    task_test.go:65: redirect: expected false, got false
+    task_test.go:65: verifier: expected false, got false
+    task_test.go:65: method: expected false, got false
+    task_test.go:65: empty challenge: expected false, got false
+    task_test.go:65: empty client: expected false, got false
+    task_test.go:65: empty code: expected false, got false
+    task_test.go:65: empty redirect: expected false, got false
+    task_test.go:68: unknown code: expected false, got false
+    task_test.go:69: expired: expected false, got false
+    task_test.go:70: expiry boundary: expected false, got false
+    task_test.go:74: invalid first: expected false, got false
+    task_test.go:75: valid after invalid: expected true, got true
+    task_test.go:76: replay: expected false, got true
+--- FAIL: TestBindings (0.00s)
+=== RUN   TestConcurrentExchange
+    task_test.go:95: concurrent winners: expected 1, got 32
+--- FAIL: TestConcurrentExchange (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.024s
+FAIL

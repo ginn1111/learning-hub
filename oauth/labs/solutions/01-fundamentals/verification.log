@@ -1,0 +1,73 @@
+Reference (RACE=1, exit 0)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/approve
+    task_test.go:25: expected "owner" got "owner"
+=== RUN   TestDecisions/request-documents
+    task_test.go:25: expected "client" got "client"
+=== RUN   TestDecisions/issue
+    task_test.go:25: expected "authorization-server" got "authorization-server"
+=== RUN   TestDecisions/validate
+    task_test.go:25: expected "resource-server" got "resource-server"
+=== RUN   TestDecisions/collect-password-at-client
+    task_test.go:25: expected "forbidden" got "forbidden"
+=== RUN   TestDecisions/unknown
+    task_test.go:25: expected "forbidden" got "forbidden"
+--- PASS: TestDecisions (0.00s)
+    --- PASS: TestDecisions/approve (0.00s)
+    --- PASS: TestDecisions/request-documents (0.00s)
+    --- PASS: TestDecisions/issue (0.00s)
+    --- PASS: TestDecisions/validate (0.00s)
+    --- PASS: TestDecisions/collect-password-at-client (0.00s)
+    --- PASS: TestDecisions/unknown (0.00s)
+PASS
+ok  	example.com/oauth-labs	1.017s
+
+Starter (RACE=1, exit 1)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/approve
+    task_test.go:25: expected "owner" got "starter"
+=== RUN   TestDecisions/request-documents
+    task_test.go:25: expected "client" got "starter"
+=== RUN   TestDecisions/issue
+    task_test.go:25: expected "authorization-server" got "starter"
+=== RUN   TestDecisions/validate
+    task_test.go:25: expected "resource-server" got "starter"
+=== RUN   TestDecisions/collect-password-at-client
+    task_test.go:25: expected "forbidden" got "starter"
+=== RUN   TestDecisions/unknown
+    task_test.go:25: expected "forbidden" got "starter"
+--- FAIL: TestDecisions (0.00s)
+    --- FAIL: TestDecisions/approve (0.00s)
+    --- FAIL: TestDecisions/request-documents (0.00s)
+    --- FAIL: TestDecisions/issue (0.00s)
+    --- FAIL: TestDecisions/validate (0.00s)
+    --- FAIL: TestDecisions/collect-password-at-client (0.00s)
+    --- FAIL: TestDecisions/unknown (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.020s
+FAIL
+
+Wrong implementation (RACE=1, exit 1)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/approve
+    task_test.go:25: expected "owner" got "owner"
+=== RUN   TestDecisions/request-documents
+    task_test.go:25: expected "client" got "client"
+=== RUN   TestDecisions/issue
+    task_test.go:25: expected "authorization-server" got "authorization-server"
+=== RUN   TestDecisions/validate
+    task_test.go:25: expected "resource-server" got "client"
+=== RUN   TestDecisions/collect-password-at-client
+    task_test.go:25: expected "forbidden" got "forbidden"
+=== RUN   TestDecisions/unknown
+    task_test.go:25: expected "forbidden" got "forbidden"
+--- FAIL: TestDecisions (0.00s)
+    --- PASS: TestDecisions/approve (0.00s)
+    --- PASS: TestDecisions/request-documents (0.00s)
+    --- PASS: TestDecisions/issue (0.00s)
+    --- FAIL: TestDecisions/validate (0.00s)
+    --- PASS: TestDecisions/collect-password-at-client (0.00s)
+    --- PASS: TestDecisions/unknown (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.027s
+FAIL

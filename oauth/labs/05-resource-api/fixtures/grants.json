@@ -1,0 +1,8 @@
+{
+  "good":{"Audience":"documents","Scope":"profile documents:read","Expires":101},
+  "write":{"Audience":"documents","Scope":"documents:write","Expires":101},
+  "prefix":{"Audience":"documents","Scope":"documents:reader","Expires":101},
+  "other":{"Audience":"photos","Scope":"documents:read","Expires":101},
+  "old":{"Audience":"documents","Scope":"documents:read","Expires":100},
+  "gone":{"Audience":"documents","Scope":"documents:read","Expires":101,"Revoked":true}
+}

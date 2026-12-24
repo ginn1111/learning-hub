@@ -1,0 +1,148 @@
+Reference (RACE=1, exit 0)
+=== RUN   TestDocuments
+=== RUN   TestDocuments/valid
+    task_test.go:58: expected 200 "", got 200 ""
+=== RUN   TestDocuments/scheme
+    task_test.go:58: expected 200 "", got 200 ""
+=== RUN   TestDocuments/missing
+    task_test.go:58: expected 401 "Bearer", got 401 "Bearer"
+=== RUN   TestDocuments/other_scheme
+    task_test.go:58: expected 401 "Bearer", got 401 "Bearer"
+=== RUN   TestDocuments/unknown
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 401 "Bearer error=\"invalid_token\""
+=== RUN   TestDocuments/wrong_audience
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 401 "Bearer error=\"invalid_token\""
+=== RUN   TestDocuments/expiry
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 401 "Bearer error=\"invalid_token\""
+=== RUN   TestDocuments/revoked
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 401 "Bearer error=\"invalid_token\""
+=== RUN   TestDocuments/wrong_scope
+    task_test.go:58: expected 403 "Bearer error=\"insufficient_scope\", scope=\"documents:read\"", got 403 "Bearer error=\"insufficient_scope\", scope=\"documents:read\""
+=== RUN   TestDocuments/substring
+    task_test.go:58: expected 403 "Bearer error=\"insufficient_scope\", scope=\"documents:read\"", got 403 "Bearer error=\"insufficient_scope\", scope=\"documents:read\""
+=== RUN   TestDocuments/malformed
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 400 "Bearer error=\"invalid_request\""
+=== RUN   TestDocuments/missing_token
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 400 "Bearer error=\"invalid_request\""
+=== RUN   TestDocuments/duplicate
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 400 "Bearer error=\"invalid_request\""
+=== RUN   TestDocuments/query
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 400 "Bearer error=\"invalid_request\""
+--- PASS: TestDocuments (0.00s)
+    --- PASS: TestDocuments/valid (0.00s)
+    --- PASS: TestDocuments/scheme (0.00s)
+    --- PASS: TestDocuments/missing (0.00s)
+    --- PASS: TestDocuments/other_scheme (0.00s)
+    --- PASS: TestDocuments/unknown (0.00s)
+    --- PASS: TestDocuments/wrong_audience (0.00s)
+    --- PASS: TestDocuments/expiry (0.00s)
+    --- PASS: TestDocuments/revoked (0.00s)
+    --- PASS: TestDocuments/wrong_scope (0.00s)
+    --- PASS: TestDocuments/substring (0.00s)
+    --- PASS: TestDocuments/malformed (0.00s)
+    --- PASS: TestDocuments/missing_token (0.00s)
+    --- PASS: TestDocuments/duplicate (0.00s)
+    --- PASS: TestDocuments/query (0.00s)
+PASS
+ok  	example.com/oauth-labs	1.072s
+
+Starter (RACE=1, exit 1)
+=== RUN   TestDocuments
+=== RUN   TestDocuments/valid
+    task_test.go:58: expected 200 "", got 501 ""
+    task_test.go:65: expected JSON containing doc-42, got incorrect content or type
+=== RUN   TestDocuments/scheme
+    task_test.go:58: expected 200 "", got 501 ""
+    task_test.go:65: expected JSON containing doc-42, got incorrect content or type
+=== RUN   TestDocuments/missing
+    task_test.go:58: expected 401 "Bearer", got 501 ""
+=== RUN   TestDocuments/other_scheme
+    task_test.go:58: expected 401 "Bearer", got 501 ""
+=== RUN   TestDocuments/unknown
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 501 ""
+=== RUN   TestDocuments/wrong_audience
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 501 ""
+=== RUN   TestDocuments/expiry
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 501 ""
+=== RUN   TestDocuments/revoked
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 501 ""
+=== RUN   TestDocuments/wrong_scope
+    task_test.go:58: expected 403 "Bearer error=\"insufficient_scope\", scope=\"documents:read\"", got 501 ""
+=== RUN   TestDocuments/substring
+    task_test.go:58: expected 403 "Bearer error=\"insufficient_scope\", scope=\"documents:read\"", got 501 ""
+=== RUN   TestDocuments/malformed
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 501 ""
+=== RUN   TestDocuments/missing_token
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 501 ""
+=== RUN   TestDocuments/duplicate
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 501 ""
+=== RUN   TestDocuments/query
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 501 ""
+--- FAIL: TestDocuments (0.00s)
+    --- FAIL: TestDocuments/valid (0.00s)
+    --- FAIL: TestDocuments/scheme (0.00s)
+    --- FAIL: TestDocuments/missing (0.00s)
+    --- FAIL: TestDocuments/other_scheme (0.00s)
+    --- FAIL: TestDocuments/unknown (0.00s)
+    --- FAIL: TestDocuments/wrong_audience (0.00s)
+    --- FAIL: TestDocuments/expiry (0.00s)
+    --- FAIL: TestDocuments/revoked (0.00s)
+    --- FAIL: TestDocuments/wrong_scope (0.00s)
+    --- FAIL: TestDocuments/substring (0.00s)
+    --- FAIL: TestDocuments/malformed (0.00s)
+    --- FAIL: TestDocuments/missing_token (0.00s)
+    --- FAIL: TestDocuments/duplicate (0.00s)
+    --- FAIL: TestDocuments/query (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.016s
+FAIL
+
+Wrong implementation (RACE=1, exit 1)
+=== RUN   TestDocuments
+=== RUN   TestDocuments/valid
+    task_test.go:58: expected 200 "", got 200 ""
+=== RUN   TestDocuments/scheme
+    task_test.go:58: expected 200 "", got 200 ""
+=== RUN   TestDocuments/missing
+    task_test.go:58: expected 401 "Bearer", got 401 "Bearer"
+=== RUN   TestDocuments/other_scheme
+    task_test.go:58: expected 401 "Bearer", got 401 "Bearer"
+=== RUN   TestDocuments/unknown
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 401 "Bearer error=\"invalid_token\""
+=== RUN   TestDocuments/wrong_audience
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 401 "Bearer error=\"invalid_token\""
+=== RUN   TestDocuments/expiry
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 401 "Bearer error=\"invalid_token\""
+=== RUN   TestDocuments/revoked
+    task_test.go:58: expected 401 "Bearer error=\"invalid_token\"", got 401 "Bearer error=\"invalid_token\""
+=== RUN   TestDocuments/wrong_scope
+    task_test.go:58: expected 403 "Bearer error=\"insufficient_scope\", scope=\"documents:read\"", got 403 "Bearer error=\"insufficient_scope\", scope=\"documents:read\""
+=== RUN   TestDocuments/substring
+    task_test.go:58: expected 403 "Bearer error=\"insufficient_scope\", scope=\"documents:read\"", got 200 ""
+    task_test.go:68: expected no document, got private data
+=== RUN   TestDocuments/malformed
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 400 "Bearer error=\"invalid_request\""
+=== RUN   TestDocuments/missing_token
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 400 "Bearer error=\"invalid_request\""
+=== RUN   TestDocuments/duplicate
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 400 "Bearer error=\"invalid_request\""
+=== RUN   TestDocuments/query
+    task_test.go:58: expected 400 "Bearer error=\"invalid_request\"", got 400 "Bearer error=\"invalid_request\""
+--- FAIL: TestDocuments (0.00s)
+    --- PASS: TestDocuments/valid (0.00s)
+    --- PASS: TestDocuments/scheme (0.00s)
+    --- PASS: TestDocuments/missing (0.00s)
+    --- PASS: TestDocuments/other_scheme (0.00s)
+    --- PASS: TestDocuments/unknown (0.00s)
+    --- PASS: TestDocuments/wrong_audience (0.00s)
+    --- PASS: TestDocuments/expiry (0.00s)
+    --- PASS: TestDocuments/revoked (0.00s)
+    --- PASS: TestDocuments/wrong_scope (0.00s)
+    --- FAIL: TestDocuments/substring (0.00s)
+    --- PASS: TestDocuments/malformed (0.00s)
+    --- PASS: TestDocuments/missing_token (0.00s)
+    --- PASS: TestDocuments/duplicate (0.00s)
+    --- PASS: TestDocuments/query (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.019s
+FAIL

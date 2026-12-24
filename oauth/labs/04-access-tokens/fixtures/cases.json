@@ -1,0 +1,111 @@
+[
+  {
+    "Name": "valid",
+    "Input": {
+      "Raw": "fake-token-1",
+      "Audience": "documents",
+      "Subject": "alice",
+      "Now": 10,
+      "Expires": 11,
+      "GrantActive": true
+    },
+    "Want": "d3ff9166580d671acc086fedfb9588a0cf273c5035ade55c6ef85f4376c66ba8"
+  },
+  {
+    "Name": "second",
+    "Input": {
+      "Raw": "fake-token-2",
+      "Audience": "documents",
+      "Subject": "alice",
+      "Now": 10,
+      "Expires": 11,
+      "GrantActive": true
+    },
+    "Want": "b5986e6e93db2e4a332890c5cc85dbb7abe7dceeded8dd9dc5d1b77a2f234c9e"
+  },
+  {
+    "Name": "boundary",
+    "Input": {
+      "Raw": "fake-token-1",
+      "Audience": "documents",
+      "Subject": "alice",
+      "Now": 11,
+      "Expires": 11,
+      "GrantActive": true
+    },
+    "Want": "deny"
+  },
+  {
+    "Name": "late",
+    "Input": {
+      "Raw": "fake-token-1",
+      "Audience": "documents",
+      "Subject": "alice",
+      "Now": 12,
+      "Expires": 11,
+      "GrantActive": true
+    },
+    "Want": "deny"
+  },
+  {
+    "Name": "revoked",
+    "Input": {
+      "Raw": "fake-token-1",
+      "Audience": "documents",
+      "Subject": "alice",
+      "Now": 10,
+      "Expires": 11,
+      "GrantActive": true,
+      "Revoked": true
+    },
+    "Want": "deny"
+  },
+  {
+    "Name": "aud",
+    "Input": {
+      "Raw": "fake-token-1",
+      "Audience": "billing",
+      "Subject": "alice",
+      "Now": 10,
+      "Expires": 11,
+      "GrantActive": true
+    },
+    "Want": "deny"
+  },
+  {
+    "Name": "grant",
+    "Input": {
+      "Raw": "fake-token-1",
+      "Audience": "documents",
+      "Subject": "alice",
+      "Now": 10,
+      "Expires": 11,
+      "GrantActive": false
+    },
+    "Want": "deny"
+  },
+  {
+    "Name": "missing",
+    "Input": {
+      "Raw": "",
+      "Audience": "documents",
+      "Subject": "alice",
+      "Now": 10,
+      "Expires": 11,
+      "GrantActive": true
+    },
+    "Want": "deny"
+  },
+  {
+    "Name": "owner",
+    "Input": {
+      "Raw": "fake-token-1",
+      "Audience": "documents",
+      "Subject": "",
+      "Now": 10,
+      "Expires": 11,
+      "GrantActive": true
+    },
+    "Want": "deny"
+  }
+]

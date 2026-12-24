@@ -1,0 +1,100 @@
+Reference (RACE=1, exit 0)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/indexer
+    task_test.go:25: expected "service:indexer" got "service:indexer"
+=== RUN   TestDecisions/no_impersonation
+    task_test.go:25: expected "service:sync" got "service:sync"
+=== RUN   TestDecisions/public
+    task_test.go:25: expected "unauthorized_client" got "unauthorized_client"
+=== RUN   TestDecisions/disabled
+    task_test.go:25: expected "unauthorized_client" got "unauthorized_client"
+=== RUN   TestDecisions/empty
+    task_test.go:25: expected "invalid_client" got "invalid_client"
+=== RUN   TestDecisions/bad_authentication
+    task_test.go:25: expected "invalid_client" got "invalid_client"
+=== RUN   TestDecisions/wrong_grant
+    task_test.go:25: expected "unsupported_grant_type" got "unsupported_grant_type"
+=== RUN   TestDecisions/too_broad
+    task_test.go:25: expected "invalid_scope" got "invalid_scope"
+=== RUN   TestDecisions/missing_scope
+    task_test.go:25: expected "invalid_scope" got "invalid_scope"
+--- PASS: TestDecisions (0.00s)
+    --- PASS: TestDecisions/indexer (0.00s)
+    --- PASS: TestDecisions/no_impersonation (0.00s)
+    --- PASS: TestDecisions/public (0.00s)
+    --- PASS: TestDecisions/disabled (0.00s)
+    --- PASS: TestDecisions/empty (0.00s)
+    --- PASS: TestDecisions/bad_authentication (0.00s)
+    --- PASS: TestDecisions/wrong_grant (0.00s)
+    --- PASS: TestDecisions/too_broad (0.00s)
+    --- PASS: TestDecisions/missing_scope (0.00s)
+PASS
+ok  	example.com/oauth-labs	1.016s
+
+Starter (RACE=1, exit 1)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/indexer
+    task_test.go:25: expected "service:indexer" got "starter"
+=== RUN   TestDecisions/no_impersonation
+    task_test.go:25: expected "service:sync" got "starter"
+=== RUN   TestDecisions/public
+    task_test.go:25: expected "unauthorized_client" got "starter"
+=== RUN   TestDecisions/disabled
+    task_test.go:25: expected "unauthorized_client" got "starter"
+=== RUN   TestDecisions/empty
+    task_test.go:25: expected "invalid_client" got "starter"
+=== RUN   TestDecisions/bad_authentication
+    task_test.go:25: expected "invalid_client" got "starter"
+=== RUN   TestDecisions/wrong_grant
+    task_test.go:25: expected "unsupported_grant_type" got "starter"
+=== RUN   TestDecisions/too_broad
+    task_test.go:25: expected "invalid_scope" got "starter"
+=== RUN   TestDecisions/missing_scope
+    task_test.go:25: expected "invalid_scope" got "starter"
+--- FAIL: TestDecisions (0.00s)
+    --- FAIL: TestDecisions/indexer (0.00s)
+    --- FAIL: TestDecisions/no_impersonation (0.00s)
+    --- FAIL: TestDecisions/public (0.00s)
+    --- FAIL: TestDecisions/disabled (0.00s)
+    --- FAIL: TestDecisions/empty (0.00s)
+    --- FAIL: TestDecisions/bad_authentication (0.00s)
+    --- FAIL: TestDecisions/wrong_grant (0.00s)
+    --- FAIL: TestDecisions/too_broad (0.00s)
+    --- FAIL: TestDecisions/missing_scope (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.024s
+FAIL
+
+Wrong implementation (RACE=1, exit 1)
+=== RUN   TestDecisions
+=== RUN   TestDecisions/indexer
+    task_test.go:25: expected "service:indexer" got "service:indexer"
+=== RUN   TestDecisions/no_impersonation
+    task_test.go:25: expected "service:sync" got "service:sync"
+=== RUN   TestDecisions/public
+    task_test.go:25: expected "unauthorized_client" got "service:indexer"
+=== RUN   TestDecisions/disabled
+    task_test.go:25: expected "unauthorized_client" got "unauthorized_client"
+=== RUN   TestDecisions/empty
+    task_test.go:25: expected "invalid_client" got "invalid_client"
+=== RUN   TestDecisions/bad_authentication
+    task_test.go:25: expected "invalid_client" got "invalid_client"
+=== RUN   TestDecisions/wrong_grant
+    task_test.go:25: expected "unsupported_grant_type" got "unsupported_grant_type"
+=== RUN   TestDecisions/too_broad
+    task_test.go:25: expected "invalid_scope" got "invalid_scope"
+=== RUN   TestDecisions/missing_scope
+    task_test.go:25: expected "invalid_scope" got "invalid_scope"
+--- FAIL: TestDecisions (0.00s)
+    --- PASS: TestDecisions/indexer (0.00s)
+    --- PASS: TestDecisions/no_impersonation (0.00s)
+    --- FAIL: TestDecisions/public (0.00s)
+    --- PASS: TestDecisions/disabled (0.00s)
+    --- PASS: TestDecisions/empty (0.00s)
+    --- PASS: TestDecisions/bad_authentication (0.00s)
+    --- PASS: TestDecisions/wrong_grant (0.00s)
+    --- PASS: TestDecisions/too_broad (0.00s)
+    --- PASS: TestDecisions/missing_scope (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.019s
+FAIL

@@ -1,0 +1,164 @@
+[
+  {
+    "Name": "minimal",
+    "Input": {
+      "TLS": true,
+      "Route": "/token",
+      "Status": 400,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo"
+    },
+    "Want": "/token 400"
+  },
+  {
+    "Name": "local",
+    "Input": {
+      "TLS": false,
+      "Route": "/token",
+      "Status": 400,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo",
+      "Loopback": true,
+      "LocalLab": true
+    },
+    "Want": "/token 400"
+  },
+  {
+    "Name": "external",
+    "Input": {
+      "TLS": false,
+      "Route": "/token",
+      "Status": 400,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo",
+      "LocalLab": true
+    },
+    "Want": "block"
+  },
+  {
+    "Name": "production",
+    "Input": {
+      "TLS": false,
+      "Route": "/token",
+      "Status": 400,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo",
+      "Loopback": true
+    },
+    "Want": "block"
+  },
+  {
+    "Name": "priority",
+    "Input": {
+      "TLS": false,
+      "Route": "/token",
+      "Status": 400,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo",
+      "Limited": true
+    },
+    "Want": "block"
+  },
+  {
+    "Name": "quota",
+    "Input": {
+      "TLS": true,
+      "Route": "/token",
+      "Status": 400,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo",
+      "Limited": true
+    },
+    "Want": "throttle"
+  },
+  {
+    "Name": "raw url",
+    "Input": {
+      "TLS": true,
+      "Route": "/authorize?code=demo",
+      "Status": 400,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo"
+    },
+    "Want": "drop"
+  },
+  {
+    "Name": "unknown",
+    "Input": {
+      "TLS": true,
+      "Route": "/debug",
+      "Status": 400,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo"
+    },
+    "Want": "drop"
+  },
+  {
+    "Name": "bad status",
+    "Input": {
+      "TLS": true,
+      "Route": "/token",
+      "Status": 600,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo"
+    },
+    "Want": "drop"
+  },
+  {
+    "Name": "/authorize",
+    "Input": {
+      "TLS": true,
+      "Route": "/authorize",
+      "Status": 200,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo"
+    },
+    "Want": "/authorize 200"
+  },
+  {
+    "Name": "/documents",
+    "Input": {
+      "TLS": true,
+      "Route": "/documents",
+      "Status": 200,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo"
+    },
+    "Want": "/documents 200"
+  },
+  {
+    "Name": "/revoke",
+    "Input": {
+      "TLS": true,
+      "Route": "/revoke",
+      "Status": 200,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo"
+    },
+    "Want": "/revoke 200"
+  },
+  {
+    "Name": "/introspect",
+    "Input": {
+      "TLS": true,
+      "Route": "/introspect",
+      "Status": 200,
+      "Query": "code=demo",
+      "Body": "client_secret=demo",
+      "Header": "Bearer demo"
+    },
+    "Want": "/introspect 200"
+  }
+]

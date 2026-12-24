@@ -1,0 +1,67 @@
+Reference (RACE=1, exit 0)
+=== RUN   TestClaims
+    task_test.go:25: valid expected true, got true
+    task_test.go:25: another login expected true, got true
+    task_test.go:25: issuer suffix expected false, got false
+    task_test.go:25: empty issuer expected false, got false
+    task_test.go:25: empty subject expected false, got false
+    task_test.go:25: API audience expected false, got false
+    task_test.go:25: empty client expected false, got false
+    task_test.go:25: missing audience expected false, got false
+    task_test.go:25: extra audience expected false, got false
+    task_test.go:25: wrong authorized party expected false, got false
+    task_test.go:25: different transaction expected false, got false
+    task_test.go:25: no nonce expected false, got false
+    task_test.go:25: missing issue time expected false, got false
+    task_test.go:25: future issue time expected false, got false
+    task_test.go:25: exact expiry expected false, got false
+    task_test.go:25: expired expected false, got false
+--- PASS: TestClaims (0.00s)
+PASS
+ok  	example.com/oauth-labs	1.013s
+
+Starter (RACE=1, exit 1)
+=== RUN   TestClaims
+    task_test.go:25: valid expected true, got false
+    task_test.go:25: another login expected true, got false
+    task_test.go:25: issuer suffix expected false, got false
+    task_test.go:25: empty issuer expected false, got false
+    task_test.go:25: empty subject expected false, got false
+    task_test.go:25: API audience expected false, got false
+    task_test.go:25: empty client expected false, got false
+    task_test.go:25: missing audience expected false, got false
+    task_test.go:25: extra audience expected false, got false
+    task_test.go:25: wrong authorized party expected false, got false
+    task_test.go:25: different transaction expected false, got false
+    task_test.go:25: no nonce expected false, got false
+    task_test.go:25: missing issue time expected false, got false
+    task_test.go:25: future issue time expected false, got false
+    task_test.go:25: exact expiry expected false, got false
+    task_test.go:25: expired expected false, got false
+--- FAIL: TestClaims (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.019s
+FAIL
+
+Wrong implementation (RACE=1, exit 1)
+=== RUN   TestClaims
+    task_test.go:25: valid expected true, got true
+    task_test.go:25: another login expected true, got true
+    task_test.go:25: issuer suffix expected false, got false
+    task_test.go:25: empty issuer expected false, got false
+    task_test.go:25: empty subject expected false, got false
+    task_test.go:25: API audience expected false, got false
+    task_test.go:25: empty client expected false, got false
+    task_test.go:25: missing audience expected false, got false
+    task_test.go:25: extra audience expected false, got false
+    task_test.go:25: wrong authorized party expected false, got false
+    task_test.go:25: different transaction expected false, got true
+    task_test.go:25: no nonce expected false, got false
+    task_test.go:25: missing issue time expected false, got false
+    task_test.go:25: future issue time expected false, got false
+    task_test.go:25: exact expiry expected false, got false
+    task_test.go:25: expired expected false, got false
+--- FAIL: TestClaims (0.00s)
+FAIL
+FAIL	example.com/oauth-labs	0.015s
+FAIL
